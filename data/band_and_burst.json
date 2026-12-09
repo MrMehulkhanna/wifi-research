@@ -1,0 +1,513 @@
+{
+  "timestamp": "2026-12-09T20:30:49.220918+05:30",
+  "curl_dl_burst": {
+    "url": "https://speed.cloudflare.com/__down?bytes=50000000",
+    "duration_s": 10.006,
+    "total_bytes": 17698460,
+    "avg_mbps": 14.151,
+    "first_1s_mbps": 24.27,
+    "after_2s_mbps": 12.959,
+    "peak_200ms_mbps": 56.269,
+    "samples": [
+      {
+        "t_s": 0.2,
+        "interval_mbps": 20.952,
+        "cum_mbps": 20.952,
+        "bytes": 524288
+      },
+      {
+        "t_s": 0.401,
+        "interval_mbps": 56.269,
+        "cum_mbps": 38.617,
+        "bytes": 1933312
+      },
+      {
+        "t_s": 0.672,
+        "interval_mbps": 4.819,
+        "cum_mbps": 24.948,
+        "bytes": 2097152
+      },
+      {
+        "t_s": 0.951,
+        "interval_mbps": 15.039,
+        "cum_mbps": 22.043,
+        "bytes": 2621440
+      },
+      {
+        "t_s": 1.222,
+        "interval_mbps": 13.538,
+        "cum_mbps": 20.157,
+        "bytes": 3080192
+      },
+      {
+        "t_s": 1.492,
+        "interval_mbps": 13.623,
+        "cum_mbps": 18.977,
+        "bytes": 3538944
+      },
+      {
+        "t_s": 1.764,
+        "interval_mbps": 13.494,
+        "cum_mbps": 18.132,
+        "bytes": 3997696
+      },
+      {
+        "t_s": 1.987,
+        "interval_mbps": 23.451,
+        "cum_mbps": 18.73,
+        "bytes": 4653056
+      },
+      {
+        "t_s": 2.32,
+        "interval_mbps": 7.098,
+        "cum_mbps": 17.063,
+        "bytes": 4947968
+      },
+      {
+        "t_s": 2.591,
+        "interval_mbps": 13.533,
+        "cum_mbps": 16.694,
+        "bytes": 5406720
+      },
+      {
+        "t_s": 2.863,
+        "interval_mbps": 13.488,
+        "cum_mbps": 16.389,
+        "bytes": 5865472
+      },
+      {
+        "t_s": 3.252,
+        "interval_mbps": 13.482,
+        "cum_mbps": 16.042,
+        "bytes": 6520832
+      },
+      {
+        "t_s": 3.523,
+        "interval_mbps": 13.562,
+        "cum_mbps": 15.851,
+        "bytes": 6979584
+      },
+      {
+        "t_s": 3.903,
+        "interval_mbps": 13.781,
+        "cum_mbps": 15.649,
+        "bytes": 7634944
+      },
+      {
+        "t_s": 4.314,
+        "interval_mbps": 13.392,
+        "cum_mbps": 15.434,
+        "bytes": 8323072
+      },
+      {
+        "t_s": 4.634,
+        "interval_mbps": 12.3,
+        "cum_mbps": 15.218,
+        "bytes": 8814592
+      },
+      {
+        "t_s": 4.851,
+        "interval_mbps": 2.419,
+        "cum_mbps": 14.646,
+        "bytes": 8880128
+      },
+      {
+        "t_s": 5.198,
+        "interval_mbps": 13.566,
+        "cum_mbps": 14.574,
+        "bytes": 9469952
+      },
+      {
+        "t_s": 5.483,
+        "interval_mbps": 13.817,
+        "cum_mbps": 14.534,
+        "bytes": 9961472
+      },
+      {
+        "t_s": 5.753,
+        "interval_mbps": 12.611,
+        "cum_mbps": 14.444,
+        "bytes": 10387456
+      },
+      {
+        "t_s": 6.035,
+        "interval_mbps": 13.939,
+        "cum_mbps": 14.421,
+        "bytes": 10878976
+      },
+      {
+        "t_s": 6.33,
+        "interval_mbps": 13.356,
+        "cum_mbps": 14.371,
+        "bytes": 11370496
+      },
+      {
+        "t_s": 6.644,
+        "interval_mbps": 13.362,
+        "cum_mbps": 14.323,
+        "bytes": 11894784
+      },
+      {
+        "t_s": 6.924,
+        "interval_mbps": 14.027,
+        "cum_mbps": 14.311,
+        "bytes": 12386304
+      },
+      {
+        "t_s": 7.209,
+        "interval_mbps": 12.874,
+        "cum_mbps": 14.255,
+        "bytes": 12845056
+      },
+      {
+        "t_s": 7.497,
+        "interval_mbps": 14.554,
+        "cum_mbps": 14.266,
+        "bytes": 13369344
+      },
+      {
+        "t_s": 7.771,
+        "interval_mbps": 13.425,
+        "cum_mbps": 14.236,
+        "bytes": 13828096
+      },
+      {
+        "t_s": 8.072,
+        "interval_mbps": 13.051,
+        "cum_mbps": 14.192,
+        "bytes": 14319616
+      },
+      {
+        "t_s": 8.355,
+        "interval_mbps": 13.904,
+        "cum_mbps": 14.182,
+        "bytes": 14811136
+      },
+      {
+        "t_s": 8.635,
+        "interval_mbps": 13.103,
+        "cum_mbps": 14.147,
+        "bytes": 15269888
+      },
+      {
+        "t_s": 8.909,
+        "interval_mbps": 13.366,
+        "cum_mbps": 14.123,
+        "bytes": 15728640
+      },
+      {
+        "t_s": 9.143,
+        "interval_mbps": 23.591,
+        "cum_mbps": 14.365,
+        "bytes": 16416768
+      },
+      {
+        "t_s": 9.375,
+        "interval_mbps": 4.503,
+        "cum_mbps": 14.12,
+        "bytes": 16547840
+      },
+      {
+        "t_s": 9.761,
+        "interval_mbps": 13.613,
+        "cum_mbps": 14.1,
+        "bytes": 17203200
+      },
+      {
+        "t_s": 10.006,
+        "interval_mbps": 16.177,
+        "cum_mbps": 14.151,
+        "bytes": 17698460
+      }
+    ]
+  },
+  "iperf_udp_dl_burst": {
+    "host": "lon.speedtest.clouvider.net:5200",
+    "direction": "dl",
+    "recv_mbps": 15.904,
+    "lost_percent": 50.08,
+    "jitter_ms": 0.303,
+    "intervals_200ms": [
+      {
+        "t": 0.2,
+        "mbps": 37.43,
+        "lost_pct": 2.12
+      },
+      {
+        "t": 0.4,
+        "mbps": 17.088,
+        "lost_pct": 0
+      },
+      {
+        "t": 0.6,
+        "mbps": 0.174,
+        "lost_pct": 99.67
+      },
+      {
+        "t": 0.8,
+        "mbps": 34.983,
+        "lost_pct": 0
+      },
+      {
+        "t": 1.0,
+        "mbps": 2.492,
+        "lost_pct": 0
+      },
+      {
+        "t": 1.2,
+        "mbps": 13.437,
+        "lost_pct": 79.67
+      },
+      {
+        "t": 1.4,
+        "mbps": 24.201,
+        "lost_pct": 0
+      },
+      {
+        "t": 1.6,
+        "mbps": 0.0,
+        "lost_pct": 0
+      },
+      {
+        "t": 1.8,
+        "mbps": 29.519,
+        "lost_pct": 64.06
+      },
+      {
+        "t": 2.0,
+        "mbps": 8.111,
+        "lost_pct": 0
+      },
+      {
+        "t": 2.2,
+        "mbps": 8.751,
+        "lost_pct": 85.75
+      },
+      {
+        "t": 2.4,
+        "mbps": 28.9,
+        "lost_pct": 0
+      },
+      {
+        "t": 2.6,
+        "mbps": 0.0,
+        "lost_pct": 0
+      },
+      {
+        "t": 2.8,
+        "mbps": 23.754,
+        "lost_pct": 68.92
+      },
+      {
+        "t": 3.0,
+        "mbps": 13.896,
+        "lost_pct": 0
+      },
+      {
+        "t": 3.2,
+        "mbps": 3.705,
+        "lost_pct": 93.42
+      },
+      {
+        "t": 3.4,
+        "mbps": 33.964,
+        "lost_pct": 0
+      },
+      {
+        "t": 3.6,
+        "mbps": 0.0,
+        "lost_pct": 0
+      },
+      {
+        "t": 3.8,
+        "mbps": 18.361,
+        "lost_pct": 74.14
+      },
+      {
+        "t": 4.0,
+        "mbps": 19.291,
+        "lost_pct": 0
+      }
+    ]
+  },
+  "iperf_udp_ul_burst": {
+    "host": "ping.online.net:5205",
+    "direction": "ul",
+    "recv_mbps": 13.057,
+    "lost_percent": 0,
+    "jitter_ms": 0.251,
+    "intervals_200ms": [
+      {
+        "t": 0.2,
+        "mbps": 35.003,
+        "lost_pct": null
+      },
+      {
+        "t": 0.4,
+        "mbps": 34.979,
+        "lost_pct": null
+      },
+      {
+        "t": 0.6,
+        "mbps": 35.056,
+        "lost_pct": null
+      },
+      {
+        "t": 0.8,
+        "mbps": 34.975,
+        "lost_pct": null
+      },
+      {
+        "t": 1.0,
+        "mbps": 34.985,
+        "lost_pct": null
+      },
+      {
+        "t": 1.2,
+        "mbps": 35.044,
+        "lost_pct": null
+      },
+      {
+        "t": 1.4,
+        "mbps": 34.983,
+        "lost_pct": null
+      },
+      {
+        "t": 1.6,
+        "mbps": 34.981,
+        "lost_pct": null
+      },
+      {
+        "t": 1.8,
+        "mbps": 34.986,
+        "lost_pct": null
+      },
+      {
+        "t": 2.0,
+        "mbps": 35.047,
+        "lost_pct": null
+      },
+      {
+        "t": 2.2,
+        "mbps": 34.98,
+        "lost_pct": null
+      },
+      {
+        "t": 2.4,
+        "mbps": 34.99,
+        "lost_pct": null
+      },
+      {
+        "t": 2.6,
+        "mbps": 35.034,
+        "lost_pct": null
+      },
+      {
+        "t": 2.8,
+        "mbps": 34.982,
+        "lost_pct": null
+      },
+      {
+        "t": 3.0,
+        "mbps": 34.992,
+        "lost_pct": null
+      },
+      {
+        "t": 3.2,
+        "mbps": 34.985,
+        "lost_pct": null
+      },
+      {
+        "t": 3.4,
+        "mbps": 35.031,
+        "lost_pct": null
+      },
+      {
+        "t": 3.6,
+        "mbps": 34.993,
+        "lost_pct": null
+      },
+      {
+        "t": 3.8,
+        "mbps": 34.985,
+        "lost_pct": null
+      },
+      {
+        "t": 4.0,
+        "mbps": 35.027,
+        "lost_pct": null
+      }
+    ]
+  },
+  "bssid_band_comparison": [
+    {
+      "label": "5ghz_ch48_primary",
+      "link": {
+        "bssid": "00:00:5e:00:53:a1",
+        "freq": "5240.0",
+        "signal_dbm": "-42",
+        "rx_bitrate": "866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2",
+        "tx_bitrate": "866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2",
+        "expected_tp": "679.54Mbps",
+        "tx_retries": "0"
+      },
+      "gw_rtt_ms": {
+        "min": "1.369",
+        "avg": "2.050",
+        "max": "2.585",
+        "mdev": "0.382"
+      },
+      "cf_download_mbps": 14.951,
+      "cf_upload_mbps": 13.791
+    },
+    {
+      "label": "24ghz_ch4_same_ap",
+      "link": {
+        "bssid": "00:00:5e:00:53:a2",
+        "freq": "2427.0",
+        "signal_dbm": "-40",
+        "rx_bitrate": "144.4 MBit/s MCS 15 short GI",
+        "tx_bitrate": "144.4 MBit/s MCS 15 short GI",
+        "expected_tp": "126.601Mbps",
+        "tx_retries": "3"
+      },
+      "gw_rtt_ms": {
+        "min": "1.236",
+        "avg": "1.882",
+        "max": "2.762",
+        "mdev": "0.426"
+      },
+      "cf_download_mbps": 14.585,
+      "cf_upload_mbps": 14.142
+    },
+    {
+      "label": "5ghz_ch100_other_ap",
+      "link": {
+        "bssid": "00:00:5e:00:53:a3",
+        "freq": "5500.0",
+        "signal_dbm": "-67",
+        "rx_bitrate": "260.0 MBit/s VHT-MCS 3 80MHz short GI VHT-NSS 2",
+        "tx_bitrate": "26.0 MBit/s VHT-MCS 3 VHT-NSS 1",
+        "expected_tp": "22.617Mbps",
+        "tx_retries": "40"
+      },
+      "gw_rtt_ms": {
+        "min": "1.216",
+        "avg": "4.546",
+        "max": "14.094",
+        "mdev": "3.569"
+      },
+      "cf_download_mbps": 14.535,
+      "cf_upload_mbps": 13.244
+    }
+  ],
+  "restored_link": {
+    "bssid": "00:00:5e:00:53:a1",
+    "freq": "5240.0",
+    "signal_dbm": "-39",
+    "rx_bitrate": "780.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 2",
+    "tx_bitrate": "866.7 MBit/s VHT-MCS 9 80MHz short GI VHT-NSS 2",
+    "expected_tp": "679.54Mbps",
+    "tx_retries": "0"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "timestamp": "2026-12-09T20:28:11.302892+05:30",
+  "dl_burst_profile": {
+    "status": 403,
+    "duration_s": 0.0,
+    "total_bytes": 1,
+    "avg_mbps": 0.008,
+    "first_1s_mbps": null,
+    "after_2s_mbps": null,
+    "final_tcp_info": {
+      "ca_state": 0,
+      "rtt_ms": 2.015,
+      "rttvar_ms": 0.499,
+      "snd_cwnd": 14,
+      "total_retrans": 0,
+      "pacing_rate_mbps": 168.046,
+      "delivery_rate_mbps": 11.521,
+      "min_rtt_ms": 1.97,
+      "bytes_received": 4760
+    },
+    "samples": []
+  },
+  "iperf3": {
+    "tcp_dl_1": {
+      "host": "lon.speedtest.clouvider.net:5207",
+      "sent_mbps": 3.557,
+      "recv_mbps": 2.097,
+      "retransmits": 127,
+      "intervals_mbps": [
+        1.048,
+        6.291,
+        4.194,
+        2.097,
+        1.049,
+        1.049,
+        0.0,
+        1.049
+      ]
+    },
+    "tcp_dl_4": {
+      "host": "iperf.astra.in.ua:5204",
+      "sent_mbps": 15.03,
+      "recv_mbps": 6.815,
+      "retransmits": 2113,
+      "intervals_mbps": [
+        5.238,
+        7.34,
+        2.097,
+        2.097,
+        9.437,
+        11.535,
+        12.583,
+        4.194
+      ]
+    },
+    "tcp_ul_1": {
+      "host": "iperf3.moji.fr:5202",
+      "sent_mbps": 9.958,
+      "recv_mbps": 9.695,
+      "retransmits": 3201,
+      "intervals_mbps": [
+        3.145,
+        18.875,
+        3.146,
+        0.0,
+        16.777,
+        10.482,
+        20.979,
+        6.276
+      ]
+    },
+    "tcp_ul_4": {
+      "host": "iperf.astra.in.ua:5202",
+      "sent_mbps": 11.926,
+      "recv_mbps": 11.337,
+      "retransmits": 4315,
+      "intervals_mbps": [
+        7.337,
+        25.165,
+        0.0,
+        16.777,
+        11.534,
+        13.631,
+        7.34,
+        13.629
+      ]
+    },
+    "udp_dl_10m": {
+      "host": "iperf3.moji.fr:5208",
+      "sent_mbps": 10.001,
+      "recv_mbps": 9.677,
+      "jitter_ms": 0.55,
+      "lost_packets": 161,
+      "packets": 4338,
+      "lost_percent": 3.57,
+      "intervals_mbps": [
+        9.749,
+        9.704,
+        9.724,
+        9.533,
+        9.672
+      ]
+    },
+    "udp_dl_20m": {
+      "host": "iperf.astra.in.ua:5206",
+      "sent_mbps": 20.0,
+      "recv_mbps": 15.059,
+      "jitter_ms": 0.345,
+      "lost_packets": 2145,
+      "packets": 8592,
+      "lost_percent": 23.86,
+      "intervals_mbps": [
+        15.085,
+        15.056,
+        15.067,
+        15.056,
+        15.029
+      ]
+    },
+    "udp_dl_35m": {
+      "host": "la.speedtest.clouvider.net:5201",
+      "sent_mbps": 35.0,
+      "recv_mbps": 15.063,
+      "jitter_ms": 0.394,
+      "lost_packets": 8190,
+      "packets": 14692,
+      "lost_percent": 50.91,
+      "intervals_mbps": [
+        15.069,
+        15.07,
+        15.059,
+        15.06,
+        15.059
+      ]
+    },
+    "udp_ul_10m": {
+      "host": "lon.speedtest.clouvider.net:5207",
+      "sent_mbps": 10.002,
+      "recv_mbps": 9.543,
+      "jitter_ms": 0.138,
+      "lost_packets": 0,
+      "packets": 4311,
+      "lost_percent": 0,
+      "intervals_mbps": [
+        10.006,
+        9.997,
+        9.997,
+        10.009,
+        10.002
+      ]
+    },
+    "udp_ul_20m": {
+      "host": "iperf3.moji.fr:5203",
+      "sent_mbps": 20.001,
+      "recv_mbps": 14.353,
+      "jitter_ms": 0.292,
+      "lost_packets": 2173,
+      "packets": 8635,
+      "lost_percent": 25.17,
+      "intervals_mbps": [
+        19.999,
+        20.005,
+        20.006,
+        19.993,
+        20.004
+      ]
+    },
+    "udp_ul_35m": {
+      "host": "iperf3.moji.fr:5202",
+      "sent_mbps": 35.0,
+      "recv_mbps": 15.527,
+      "jitter_ms": 0.249,
+      "lost_packets": 8181,
+      "packets": 15103,
+      "lost_percent": 54.15,
+      "intervals_mbps": [
+        34.999,
+        35.007,
+        34.995,
+        35.007,
+        34.993
+      ]
+    }
+  },
+  "dns_check": [
+    {
+      "server": "10.0.0.53",
+      "ok_ms": [
+        21.39,
+        4.03,
+        14.55,
+        3.31,
+        25.32
+      ],
+      "errors": []
+    },
+    {
+      "server": "8.8.8.8",
+      "ok_ms": [
+        16.37,
+        5.83,
+        382.09,
+        12.34,
+        63.62
+      ],
+      "errors": []
+    },
+    {
+      "server": "1.1.1.1",
+      "ok_ms": [
+        13.93,
+        19.69,
+        186.47,
+        37.92,
+        26.82
+      ],
+      "errors": []
+    }
+  ]
+}

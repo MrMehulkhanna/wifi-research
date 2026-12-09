@@ -1,0 +1,6 @@
+state,power_save,tcp_cc,cpu_gov,gw_avg_ms,gw_p95_ms,gw_mdev_ms,ext_avg_ms,ext_loss_pct,cf_dl_avg_mbps,cf_dl_max_mbps,cf_ul_mbps,cf_ul_retrans,ul_ping_loss_pct,ul_ping_avg_ms,iperf_tcp_dl_mbps,iperf_tcp_ul_mbps,iperf_ul_retrans
+S0_baseline_ps_on_bbr,Power save: on,bbr,powersave,2.09,3.11,0.59,26.547,0.0,13.562,14.274,15.548,903,33.3333,14.06,6.815,5.405,2674
+S1_ps_off_bbr,Power save: off,bbr,powersave,1.895,2.65,0.598,9.82,0.0,13.816,14.645,16.115,990,20.0,41.538,0.524,5.575,1086
+S2_ps_off_cubic,Power save: off,cubic,powersave,1.973,3.49,0.888,12.222,0.0,13.461,14.172,14.481,74,23.3333,11.824,12.058,8.458,151
+S3_ps_off_cubic_cpugov_perf,Power save: off,cubic,performance,25.983,53.2,53.916,11.352,0.0,13.57,14.454,14.317,73,26.6667,10.04,11.534,7.781,137
+S4_ps_off_cubic_perf_fqcodel,Power save: off,cubic,performance,1.731,2.82,0.556,11.109,0.0,13.606,14.54,14.415,83,26.6667,23.745,5.767,7.155,68

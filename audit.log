@@ -1,0 +1,638 @@
+[2026-12-09T20:15:44+05:30] INIT created /home/mk/wifi-research/{app,data,lab,reports,scripts}
+[2026-12-09T20:15:44+05:30] CMD pacman -S --needed --noconfirm iw ethtool usbutils iperf3 mtr tcpdump uvicorn python-plotly python-websockets python-aiosqlite
+[2026-12-09T20:15:57+05:30] RECON_CHECK iw/ethtool/lsusb read-only check
+[2026-12-09T20:16:09+05:30] PATH_MTU_PROBE Checking gateway MTU, mtr path, speedtest servers, and public iperf3 endpoints
+[2026-12-09T20:17:32.305101+05:30] === START BASELINE SUITE ===
+[2026-12-09T20:17:32.305197+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:17:32.306826+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:17:32.308149+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:17:32.309376+05:30] EXEC wpa_cli -i wlo1 bss 00:00:5e:00:53:a1
+[2026-12-09T20:17:32.312049+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:17:38.140230+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:17:43.973559+05:30] EXEC ping -n -c 30 -i 0.2 8.8.8.8
+[2026-12-09T20:17:49.810540+05:30] EXEC mtr -n -r -c 20 -j 1.1.1.1
+[2026-12-09T20:18:14.908189+05:30] EXEC mtr -n -r -c 20 -j 8.8.8.8
+[2026-12-09T20:18:59.230564+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} http://speed.cloudflare.com/__down?bytes=25000000
+[2026-12-09T20:19:07.235713+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} https://speed.cloudflare.com/__down?bytes=25000000
+[2026-12-09T20:19:15.242454+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} https://fsn1-speed.hetzner.com/100MB.bin
+[2026-12-09T20:19:23.248593+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} https://sin-speed.hetzner.com/100MB.bin
+[2026-12-09T20:19:31.254801+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} https://proof.ovh.net/files/100Mb.dat
+[2026-12-09T20:19:39.279242+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} -X POST --data-binary @/tmp/wifi_research_upload.bin https://speed.cloudflare.com/__up
+[2026-12-09T20:19:45.288771+05:30] EXEC parallel curl x1 https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:19:48.289262+05:30] EXEC ss -ti state established
+[2026-12-09T20:19:53.295944+05:30] EXEC parallel curl x4 https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:19:56.297055+05:30] EXEC ss -ti state established
+[2026-12-09T20:20:01.303409+05:30] EXEC parallel curl x8 https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:20:04.305343+05:30] EXEC ss -ti state established
+[2026-12-09T20:20:09.311560+05:30] EXEC ping -n -c 40 -i 0.2 10.0.0.1
+[2026-12-09T20:20:09.311716+05:30] EXEC ping -n -c 40 -i 0.2 1.1.1.1
+[2026-12-09T20:20:09.912328+05:30] EXEC parallel curl x4 https://speed.cloudflare.com/__down?bytes=100000000
+[2026-12-09T20:20:12.913611+05:30] EXEC ss -ti state established
+[2026-12-09T20:20:17.150707+05:30] EXEC ping -n -c 40 -i 0.2 10.0.0.1
+[2026-12-09T20:20:17.150838+05:30] EXEC ping -n -c 40 -i 0.2 1.1.1.1
+[2026-12-09T20:20:17.793978+05:30] EXEC curl -s -L --max-time 10 -o /dev/null -w {"http_code": "%{http_code}", "http_version": "%{http_version}", "remote_ip": "%{remote_ip}", "remote_port": "%{remote_port}", "dns_s": "%{time_namelookup}", "tcp_s": "%{time_connect}", "tls_s": "%{time_appconnect}", "ttfb_s": "%{time_starttransfer}", "total_s": "%{time_total}", "size_download": "%{size_download}", "size_upload": "%{size_upload}", "speed_download_Bps": "%{speed_download}", "speed_upload_Bps": "%{speed_upload}"} -X POST --data-binary @/tmp/wifi_research_upload.bin https://speed.cloudflare.com/__up
+[2026-12-09T20:20:27.817650+05:30] EXEC speedtest-cli --json
+[2026-12-09T20:20:45.410315+05:30] EXEC speedtest-cli --json
+[2026-12-09T20:20:59.276547+05:30] EXEC speedtest-cli --json
+[2026-12-09T20:21:16.084937+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -t 5 -R -J
+[2026-12-09T20:21:23.034849+05:30] EXEC iperf3 -c ping.online.net -p 5201 -t 5 -R -J
+[2026-12-09T20:21:24.133125+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5201 -t 5 -R -J
+[2026-12-09T20:21:24.961179+05:30] EXEC iperf3 -c iperf.he.net -p 5201 -t 5 -R -J
+[2026-12-09T20:21:25.649638+05:30] EXEC iperf3 -c iperf.astra.in.ua -p 5201 -t 5 -R -J
+[2026-12-09T20:21:26.517488+05:30] EXEC iperf3 -c la.speedtest.clouvider.net -p 5201 -t 5 -R -J
+[2026-12-09T20:21:27.550797+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -R -t 8 -P 1 -J
+[2026-12-09T20:21:27.967121+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -R -t 8 -P 4 -J
+[2026-12-09T20:21:28.431939+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -t 8 -P 1 -J
+[2026-12-09T20:21:28.853949+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -t 8 -P 4 -J
+[2026-12-09T20:21:29.273536+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -u -b 100M -R -t 6 -J
+[2026-12-09T20:21:29.661227+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5201 -u -b 100M -t 6 -J
+[2026-12-09T20:21:30.085129+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:21:30.086617+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:21:30.087562+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:21:30.088471+05:30] EXEC wpa_cli -i wlo1 bss 00:00:5e:00:53:a1
+[2026-12-09T20:21:30.090401+05:30] === FINISHED BASELINE SUITE -> /home/mk/wifi-research/data/baseline_results.json & /home/mk/wifi-research/data/baseline_summary.csv ===
+[2026-12-09T20:23:07.879718+05:30] === START DEEP CAP INVESTIGATION ===
+[2026-12-09T20:23:07.879854+05:30] PROBE egress IP diversity x12
+[2026-12-09T20:23:07.879877+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:07.941324+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:07.994167+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:08.042147+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:08.128157+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.134214+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.219926+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.290165+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.335368+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.413768+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.467128+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.528324+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:13.594440+05:30] PROFILE download burst/TCP_INFO for 10.0s
+[2026-12-09T20:23:24.149483+05:30] === START DEEP CAP INVESTIGATION ===
+[2026-12-09T20:23:24.149607+05:30] PROBE egress IP diversity x12
+[2026-12-09T20:23:24.149629+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.217118+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.335868+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.403290+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.464074+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.527350+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.576532+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.624892+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.676574+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.730503+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.788095+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.840056+05:30] EXEC curl -s --max-time 5 --no-keepalive https://1.1.1.1/cdn-cgi/trace
+[2026-12-09T20:23:24.880202+05:30] PROFILE download burst/TCP_INFO for 10.0s
+[2026-12-09T20:23:24.969985+05:30] PROFILE upload burst/TCP_INFO for 10.0s
+[2026-12-09T20:23:35.064306+05:30] EXEC curl -s --http1.1 --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{speed_download} %{time_starttransfer} http://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:23:43.069819+05:30] EXEC curl -s --http2 --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{speed_download} %{time_starttransfer} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:23:51.076690+05:30] EXEC curl -s --http3-only --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{speed_download} %{time_starttransfer} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:23:52.491164+05:30] EXEC curl -s --http3 --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{speed_download} %{time_starttransfer} https://cloudflare-quic.com/
+[2026-12-09T20:23:52.673464+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:24:00.680189+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
+[2026-12-09T20:24:08.686421+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://github.com/torvalds/linux/archive/refs/tags/v6.12.tar.gz
+[2026-12-09T20:24:16.694600+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://proof.ovh.net/files/100Mb.dat
+[2026-12-09T20:24:24.700791+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://releases.ubuntu.com/24.04.3/ubuntu-24.04.3-live-server-amd64.iso
+[2026-12-09T20:24:32.705482+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{http_code} %{http_version} %{remote_ip} %{size_download} %{speed_download} %{time_connect} %{time_appconnect} %{time_starttransfer} https://deb.debian.org/debian/ls-lR.gz
+[2026-12-09T20:24:40.711530+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{size_download} %{speed_download} %{remote_ip} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:24:48.718731+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{size_download} %{speed_download} %{remote_ip} https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
+[2026-12-09T20:24:56.725078+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{size_download} %{speed_download} %{remote_ip} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:24:56.725270+05:30] EXEC curl -s -L --max-time 8 -o /dev/null -w %{size_download} %{speed_download} %{remote_ip} https://geo.mirror.pkgbuild.com/iso/latest/archlinux-x86_64.iso
+[2026-12-09T20:25:04.731902+05:30] EXEC iperf3 -c ping.online.net -p 5200 -t 5 -R -J
+[2026-12-09T20:25:11.140407+05:30] EXEC iperf3 -c ping.online.net -p 5200 -R -t 8 -P 1 -J
+[2026-12-09T20:25:11.748860+05:30] EXEC iperf3 -c ping.online.net -p 5200 -R -t 8 -P 4 -J
+[2026-12-09T20:25:12.060670+05:30] EXEC iperf3 -c ping.online.net -p 5200 -t 8 -P 1 -J
+[2026-12-09T20:25:12.351327+05:30] EXEC iperf3 -c ping.online.net -p 5200 -t 8 -P 4 -J
+[2026-12-09T20:25:12.662579+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 10M -R -t 5 -J
+[2026-12-09T20:25:13.064814+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 20M -R -t 5 -J
+[2026-12-09T20:25:13.483707+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 35M -R -t 5 -J
+[2026-12-09T20:25:13.770146+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 10M -t 5 -J
+[2026-12-09T20:25:14.087610+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 20M -t 5 -J
+[2026-12-09T20:25:14.376546+05:30] EXEC iperf3 -c ping.online.net -p 5200 -u -b 35M -t 5 -J
+[2026-12-09T20:25:14.659666+05:30] EXEC speedtest-cli --list
+[2026-12-09T20:25:14.936539+05:30] EXEC speedtest-cli --server 15276 --json
+[2026-12-09T20:25:28.044698+05:30] EXEC speedtest-cli --server 15261 --json
+[2026-12-09T20:25:41.009227+05:30] EXEC speedtest-cli --server 41294 --json
+[2026-12-09T20:25:41.722628+05:30] EXEC ping -n -c 15 -i 0.2 10.0.0.53
+[2026-12-09T20:25:44.536211+05:30] EXEC curl -sI --max-time 3 http://10.0.0.1/
+[2026-12-09T20:25:47.542915+05:30] EXEC curl -skI --max-time 3 https://10.0.0.1/
+[2026-12-09T20:25:50.547998+05:30] EXEC ip neigh show
+[2026-12-09T20:25:50.549659+05:30] EXEC nmcli -f IN-USE,SSID,BSSID,CHAN,FREQ,RATE,BANDWIDTH,SIGNAL,SECURITY dev wifi list --rescan yes
+[2026-12-09T20:25:53.310789+05:30] === FINISHED DEEP CAP INVESTIGATION -> /home/mk/wifi-research/data/deep_cap_investigation.json ===
+[2026-12-09T20:26:44.074836+05:30] === START CAP VERIFICATION ===
+[2026-12-09T20:26:44.074977+05:30] PROFILE_DL http.client speed.cloudflare.com for 10.0s
+[2026-12-09T20:26:44.151082+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5207 -R -t 8 -P 1 -J
+[2026-12-09T20:26:54.069969+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5205 -R -t 8 -P 4 -J
+[2026-12-09T20:26:54.807861+05:30] EXEC iperf3 -c iperf.astra.in.ua -p 5204 -R -t 8 -P 4 -J
+[2026-12-09T20:27:05.708704+05:30] EXEC iperf3 -c ping.online.net -p 5206 -t 8 -P 1 -J
+[2026-12-09T20:27:06.980674+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5202 -t 8 -P 1 -J
+[2026-12-09T20:27:16.705915+05:30] EXEC iperf3 -c iperf.astra.in.ua -p 5202 -t 8 -P 4 -J
+[2026-12-09T20:27:28.294032+05:30] EXEC iperf3 -c la.speedtest.clouvider.net -p 5200 -u -b 10M -R -t 5 -J
+[2026-12-09T20:27:28.879498+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5208 -u -b 10M -R -t 5 -J
+[2026-12-09T20:27:35.415064+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5201 -u -b 20M -R -t 5 -J
+[2026-12-09T20:27:35.830736+05:30] EXEC iperf3 -c iperf.astra.in.ua -p 5206 -u -b 20M -R -t 5 -J
+[2026-12-09T20:27:42.703922+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5209 -u -b 35M -R -t 5 -J
+[2026-12-09T20:27:43.207528+05:30] EXEC iperf3 -c la.speedtest.clouvider.net -p 5201 -u -b 35M -R -t 5 -J
+[2026-12-09T20:27:50.579876+05:30] EXEC iperf3 -c la.speedtest.clouvider.net -p 5202 -u -b 10M -t 5 -J
+[2026-12-09T20:27:51.110353+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5207 -u -b 10M -t 5 -J
+[2026-12-09T20:27:57.823053+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5203 -u -b 20M -t 5 -J
+[2026-12-09T20:28:04.272134+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5202 -u -b 35M -t 5 -J
+[2026-12-09T20:28:11.303088+05:30] === FINISHED CAP VERIFICATION -> /home/mk/wifi-research/data/cap_verification.json ===
+[2026-12-09T20:29:12.744333+05:30] === START BAND & BURST PROBE ===
+[2026-12-09T20:29:12.744430+05:30] CURL_BURST https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:29:22.750702+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5200 -u -b 35M -i 0.2 -t 4 -J -R
+[2026-12-09T20:29:29.430405+05:30] EXEC iperf3 -c ping.online.net -p 5205 -u -b 35M -i 0.2 -t 4 -J
+[2026-12-09T20:29:35.679855+05:30] TEMP_PIN_BSSID 5ghz_ch48_primary -> 00:00:5e:00:53:a1
+[2026-12-09T20:29:35.679976+05:30] EXEC nmcli connection modify TARGET_WIFI 802-11-wireless.bssid 00:00:5e:00:53:a1
+[2026-12-09T20:29:35.719023+05:30] EXEC nmcli connection down TARGET_WIFI
+[2026-12-09T20:29:35.812154+05:30] EXEC nmcli connection up TARGET_WIFI
+[2026-12-09T20:29:42.274590+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:29:42.276369+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:29:42.278146+05:30] EXEC ping -n -c 15 -i 0.2 10.0.0.1
+[2026-12-09T20:29:45.091515+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} %{size_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:29:53.117627+05:30] EXEC curl -s --max-time 10 -o /dev/null -w %{speed_upload} %{size_upload} -X POST --data-binary @/tmp/wifi_research_upload_10m.bin https://speed.cloudflare.com/__up
+[2026-12-09T20:29:59.211931+05:30] TEMP_PIN_BSSID 24ghz_ch4_same_ap -> 00:00:5e:00:53:a2
+[2026-12-09T20:29:59.212034+05:30] EXEC nmcli connection modify TARGET_WIFI 802-11-wireless.bssid 00:00:5e:00:53:a2
+[2026-12-09T20:29:59.227561+05:30] EXEC nmcli connection down TARGET_WIFI
+[2026-12-09T20:29:59.338051+05:30] EXEC nmcli connection up TARGET_WIFI
+[2026-12-09T20:30:02.648000+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:30:02.649616+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:30:02.650979+05:30] EXEC ping -n -c 15 -i 0.2 10.0.0.1
+[2026-12-09T20:30:05.467522+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} %{size_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:30:13.472443+05:30] EXEC curl -s --max-time 10 -o /dev/null -w %{speed_upload} %{size_upload} -X POST --data-binary @/tmp/wifi_research_upload_10m.bin https://speed.cloudflare.com/__up
+[2026-12-09T20:30:19.419607+05:30] TEMP_PIN_BSSID 5ghz_ch100_other_ap -> 00:00:5e:00:53:a3
+[2026-12-09T20:30:19.419683+05:30] EXEC nmcli connection modify TARGET_WIFI 802-11-wireless.bssid 00:00:5e:00:53:a3
+[2026-12-09T20:30:19.435671+05:30] EXEC nmcli connection down TARGET_WIFI
+[2026-12-09T20:30:19.555763+05:30] EXEC nmcli connection up TARGET_WIFI
+[2026-12-09T20:30:29.613134+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:30:29.614549+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:30:29.615750+05:30] EXEC ping -n -c 15 -i 0.2 10.0.0.1
+[2026-12-09T20:30:32.441210+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} %{size_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:30:40.446106+05:30] EXEC curl -s --max-time 10 -o /dev/null -w %{speed_upload} %{size_upload} -X POST --data-binary @/tmp/wifi_research_upload_10m.bin https://speed.cloudflare.com/__up
+[2026-12-09T20:30:46.793032+05:30] RESTORE_BSSID clear pin on TARGET_WIFI
+[2026-12-09T20:30:46.793113+05:30] EXEC nmcli connection modify TARGET_WIFI 802-11-wireless.bssid 
+[2026-12-09T20:30:46.806744+05:30] EXEC nmcli connection down TARGET_WIFI
+[2026-12-09T20:30:46.917034+05:30] EXEC nmcli connection up TARGET_WIFI
+[2026-12-09T20:30:49.220950+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:30:49.222410+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:30:49.223867+05:30] === FINISHED BAND & BURST PROBE -> /home/mk/wifi-research/data/band_and_burst.json ===
+[2026-12-09T20:31:41.118862+05:30] === START OPTIMIZATION BENCHMARKS ===
+[2026-12-09T20:31:44.119249+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:31:44.120708+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:31:44.122127+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:31:44.123139+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:31:44.124606+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:31:44.125836+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:31:49.950013+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:31:55.782789+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:32:03.788423+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:32:11.795011+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:32:19.802306+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:32:26.762802+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5209 -R -t 7 -P 1 -J
+[2026-12-09T20:32:35.781517+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5209 -t 7 -P 1 -J
+[2026-12-09T20:32:36.012969+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5205 -t 7 -P 1 -J
+[2026-12-09T20:33:13.348516+05:30] === START OPTIMIZATION BENCHMARKS ===
+[2026-12-09T20:33:16.348959+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:33:16.350391+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:33:16.351494+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:33:16.352349+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:33:16.353935+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:33:16.355434+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:33:22.178585+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:33:28.009085+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:33:36.014788+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:33:44.021589+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:33:52.029890+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:33:58.877387+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5205 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:34:08.083757+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5205 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:34:16.438673+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:34:16.439986+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:34:16.441241+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:34:16.442179+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:34:16.443774+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:34:16.444825+05:30] OPT1 iw dev wlo1 set power_save off (rollback: iw dev wlo1 set power_save on)
+[2026-12-09T20:34:16.444922+05:30] EXEC iw dev wlo1 set power_save off
+[2026-12-09T20:34:17.447470+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:34:17.449278+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:34:17.450669+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:34:17.451885+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:34:17.453099+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:34:17.454064+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:34:23.283726+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:34:29.116685+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:34:37.123259+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:34:45.131008+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:34:53.137679+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:34:59.713937+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5200 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:35:00.189371+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5202 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:35:00.608368+05:30] EXEC iperf3 -c ping.online.net -p 5202 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:35:00.954431+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5204 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:35:08.807733+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5200 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:35:09.219186+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5202 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:35:16.875885+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:35:16.877403+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:35:16.878551+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:35:16.879476+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:35:16.880889+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:35:16.882976+05:30] OPT2 sysctl -w net.ipv4.tcp_congestion_control=cubic (rollback: sysctl -w net.ipv4.tcp_congestion_control=bbr)
+[2026-12-09T20:35:16.883040+05:30] EXEC sysctl -w net.ipv4.tcp_congestion_control=cubic
+[2026-12-09T20:35:17.884331+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:35:17.885903+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:35:17.887284+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:35:17.888494+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:35:17.889978+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:35:17.892020+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:35:23.718247+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:35:29.551129+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:35:37.557745+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:35:45.563430+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:35:53.569495+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:36:00.870759+05:30] EXEC iperf3 -c ping.online.net -p 5201 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:36:01.559034+05:30] EXEC iperf3 -c ping.online.net -p 5202 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:36:09.298284+05:30] EXEC iperf3 -c ping.online.net -p 5201 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:36:09.586031+05:30] EXEC iperf3 -c ping.online.net -p 5202 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:36:16.981498+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:36:16.982997+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:36:16.983961+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:36:16.984922+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:36:16.986416+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:36:16.988295+05:30] SET cpu_governor -> performance
+[2026-12-09T20:36:17.489482+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:36:17.491173+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:36:17.492502+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:36:17.493489+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:36:17.495125+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:36:17.495867+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:36:23.327099+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:36:29.160247+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:36:37.166846+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:36:45.173275+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:36:53.180433+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:37:00.558754+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5207 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:37:02.055428+05:30] EXEC iperf3 -c iperf3.moji.fr -p 5208 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:37:10.284714+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5207 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:37:18.091869+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:37:18.093518+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:37:18.094707+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:37:18.095725+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:37:18.097422+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:37:18.098490+05:30] OPT4 tc qdisc replace dev wlo1 root fq_codel (rollback: tc qdisc del dev wlo1 root)
+[2026-12-09T20:37:18.098544+05:30] EXEC tc qdisc replace dev wlo1 root fq_codel
+[2026-12-09T20:37:18.602263+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:37:18.603894+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:37:18.605169+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:37:18.606284+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:37:18.608000+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:37:18.608949+05:30] EXEC ping -n -c 30 -i 0.2 10.0.0.1
+[2026-12-09T20:37:24.433379+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:37:30.264828+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:37:38.269812+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:37:46.275499+05:30] EXEC curl -s --max-time 8 -o /dev/null -w %{speed_download} https://speed.cloudflare.com/__down?bytes=50000000
+[2026-12-09T20:37:54.281806+05:30] EXEC ping -n -c 30 -i 0.2 1.1.1.1
+[2026-12-09T20:38:01.605731+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5200 --connect-timeout 3000 -R -t 6 -P 1 -J
+[2026-12-09T20:38:10.587098+05:30] EXEC iperf3 -c lon.speedtest.clouvider.net -p 5200 --connect-timeout 3000 -t 6 -P 1 -J
+[2026-12-09T20:38:18.480396+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:38:18.481914+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:38:18.483136+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:38:18.484104+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:38:18.485046+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:38:18.485975+05:30] ROLLBACK tc qdisc del dev wlo1 root
+[2026-12-09T20:38:18.486026+05:30] EXEC tc qdisc del dev wlo1 root
+[2026-12-09T20:38:18.487499+05:30] SET cpu_governor -> powersave
+[2026-12-09T20:38:18.488474+05:30] KEEP bbr (s1_score=27.95 > s2_score=27.79)
+[2026-12-09T20:38:18.488527+05:30] EXEC sysctl -w net.ipv4.tcp_congestion_control=bbr
+[2026-12-09T20:38:18.489476+05:30] EXEC iw dev wlo1 link
+[2026-12-09T20:38:18.490819+05:30] EXEC iw dev wlo1 station dump
+[2026-12-09T20:38:18.491989+05:30] EXEC iw dev wlo1 get power_save
+[2026-12-09T20:38:18.493029+05:30] EXEC tc qdisc show dev wlo1
+[2026-12-09T20:38:18.494584+05:30] EXEC sysctl -n net.ipv4.tcp_congestion_control
+[2026-12-09T20:38:18.495935+05:30] === FINISHED OPTIMIZATION BENCHMARKS -> /home/mk/wifi-research/data/optimization_benchmarks.json & /home/mk/wifi-research/data/optimization_comparison.csv ===
+[2026-12-09T20:38:42+05:30] PERSIST nmcli connection modify TARGET_WIFI 802-11-wireless.powersave 2 802-11-wireless.band a (rollback: nmcli connection modify TARGET_WIFI 802-11-wireless.powersave 0 802-11-wireless.band '')
+[2026-12-09T20:41:41.666028+05:30] === SETUP ISOLATED LAB ===
+[2026-12-09T20:41:41.666136+05:30] LAB_CMD ip netns del lab_srv
+[2026-12-09T20:41:41.667027+05:30] LAB_CMD ip netns del lab_rtr
+[2026-12-09T20:41:41.668306+05:30] LAB_CMD ip netns del lab_cli1
+[2026-12-09T20:41:41.669665+05:30] LAB_CMD ip netns del lab_cli2
+[2026-12-09T20:41:41.670951+05:30] LAB_CMD modprobe -r mac80211_hwsim
+[2026-12-09T20:41:41.673074+05:30] LAB_CMD ip netns add lab_srv
+[2026-12-09T20:41:41.674639+05:30] LAB_CMD ip netns exec lab_srv ip link set lo up
+[2026-12-09T20:41:41.676990+05:30] LAB_CMD ip netns add lab_rtr
+[2026-12-09T20:41:41.678181+05:30] LAB_CMD ip netns exec lab_rtr ip link set lo up
+[2026-12-09T20:41:41.680663+05:30] LAB_CMD ip netns add lab_cli1
+[2026-12-09T20:41:41.682423+05:30] LAB_CMD ip netns exec lab_cli1 ip link set lo up
+[2026-12-09T20:41:41.684992+05:30] LAB_CMD ip netns add lab_cli2
+[2026-12-09T20:41:41.686672+05:30] LAB_CMD ip netns exec lab_cli2 ip link set lo up
+[2026-12-09T20:41:41.689420+05:30] LAB_CMD ip link add veth_s type veth peer name veth_sr
+[2026-12-09T20:41:41.697279+05:30] LAB_CMD ip link add veth_c1 type veth peer name veth_r1
+[2026-12-09T20:41:41.699198+05:30] LAB_CMD ip link add veth_c2 type veth peer name veth_r2
+[2026-12-09T20:41:41.701107+05:30] LAB_CMD ip link set veth_s netns lab_srv
+[2026-12-09T20:41:41.713809+05:30] LAB_CMD ip link set veth_sr netns lab_rtr
+[2026-12-09T20:41:41.732849+05:30] LAB_CMD ip link set veth_r1 netns lab_rtr
+[2026-12-09T20:41:41.749090+05:30] LAB_CMD ip link set veth_r2 netns lab_rtr
+[2026-12-09T20:41:41.771241+05:30] LAB_CMD ip link set veth_c1 netns lab_cli1
+[2026-12-09T20:41:41.782954+05:30] LAB_CMD ip link set veth_c2 netns lab_cli2
+[2026-12-09T20:41:41.789744+05:30] LAB_CMD ip netns exec lab_srv ip addr add 10.88.1.1/24 dev veth_s
+[2026-12-09T20:41:41.792443+05:30] LAB_CMD ip netns exec lab_srv ip link set veth_s up
+[2026-12-09T20:41:41.794498+05:30] LAB_CMD ip netns exec lab_srv ip route add default via 10.88.1.254
+[2026-12-09T20:41:41.796670+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.1.254/24 dev veth_sr
+[2026-12-09T20:41:41.798811+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_sr up
+[2026-12-09T20:41:41.801155+05:30] LAB_CMD ip netns exec lab_rtr ip link add br_lan type bridge
+[2026-12-09T20:41:41.829334+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.2.254/24 dev br_lan
+[2026-12-09T20:41:41.832107+05:30] LAB_CMD ip netns exec lab_rtr ip link set br_lan up
+[2026-12-09T20:41:41.833840+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r1 master br_lan
+[2026-12-09T20:41:41.836612+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r1 up
+[2026-12-09T20:41:41.838704+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r2 master br_lan
+[2026-12-09T20:41:41.840747+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r2 up
+[2026-12-09T20:41:41.842828+05:30] LAB_CMD ip netns exec lab_rtr sysctl -qw net.ipv4.ip_forward=1
+[2026-12-09T20:41:41.845615+05:30] LAB_CMD ip netns exec lab_cli1 ip link set veth_c1 address 02:aa:00:00:01:01
+[2026-12-09T20:41:41.847178+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.2.10/24 dev veth_c1
+[2026-12-09T20:41:41.848777+05:30] LAB_CMD ip netns exec lab_cli1 ip link set veth_c1 up
+[2026-12-09T20:41:41.851357+05:30] LAB_CMD ip netns exec lab_cli1 ip route add default via 10.88.2.254
+[2026-12-09T20:41:41.853129+05:30] LAB_CMD ip netns exec lab_cli2 ip link set veth_c2 address 02:aa:00:00:02:02
+[2026-12-09T20:41:41.855365+05:30] LAB_CMD ip netns exec lab_cli2 ip addr add 10.88.2.20/24 dev veth_c2
+[2026-12-09T20:41:41.857252+05:30] LAB_CMD ip netns exec lab_cli2 ip link set veth_c2 up
+[2026-12-09T20:41:41.859577+05:30] LAB_CMD ip netns exec lab_cli2 ip route add default via 10.88.2.254
+[2026-12-09T20:41:41.861815+05:30] LAB_CMD modprobe mac80211_hwsim radios=2
+[2026-12-09T20:41:41.868910+05:30] LAB_CMD iw phy phy15 set netns name lab_rtr
+[2026-12-09T20:41:41.886790+05:30] LAB_CMD iw phy phy16 set netns name lab_cli1
+[2026-12-09T20:41:41.898882+05:30] LAB_CMD ip netns exec lab_rtr iw dev
+[2026-12-09T20:41:41.904020+05:30] LAB_CMD ip netns exec lab_cli1 iw dev
+[2026-12-09T20:41:41.909059+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set type mp
+[2026-12-09T20:41:41.911534+05:30] LAB_CMD ip netns exec lab_rtr ip link set wlan0 up
+[2026-12-09T20:41:41.913492+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 mesh join labmesh freq 2412 HT20
+[2026-12-09T20:41:41.915442+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.3.254/24 dev wlan0
+[2026-12-09T20:41:41.918038+05:30] LAB_CMD ip netns exec lab_cli1 iw dev wlan1 set type mp
+[2026-12-09T20:41:41.920564+05:30] LAB_CMD ip netns exec lab_cli1 ip link set wlan1 up
+[2026-12-09T20:41:41.922818+05:30] LAB_CMD ip netns exec lab_cli1 iw dev wlan1 mesh join labmesh freq 2412 HT20
+[2026-12-09T20:41:41.924511+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.3.10/24 dev wlan1
+[2026-12-09T20:41:41.926899+05:30] LAB_CMD ip netns exec lab_cli1 ip route add 10.88.1.2/32 via 10.88.3.254
+[2026-12-09T20:41:41.929026+05:30] LAB_CMD ip netns exec lab_srv ip addr add 10.88.1.2/24 dev veth_s
+[2026-12-09T20:41:43.431195+05:30] LAB_BG ip netns exec lab_srv iperf3 -s -p 5201
+[2026-12-09T20:41:43.431778+05:30] LAB_BG ip netns exec lab_srv iperf3 -s -p 5202
+[2026-12-09T20:41:43.932224+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev veth_sr root tbf rate 500mbit burst 256kb latency 20ms
+[2026-12-09T20:41:43.941961+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:41:46.947383+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.1
+[2026-12-09T20:41:48.018900+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:41:48.021414+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:41:48.027846+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:41:48.030494+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:41:48.033154+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:41:48.035747+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:41:48.038072+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root tbf rate 20mbit burst 32kb latency 50ms
+[2026-12-09T20:41:48.040365+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:41:51.058450+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:41:51.358915+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:41:55.224186+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.1
+[2026-12-09T20:41:56.297817+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:41:56.300172+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:41:56.306419+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:41:56.309196+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:41:56.311689+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:41:56.313387+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:41:56.315282+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 30
+[2026-12-09T20:41:56.324684+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:1 htb rate 100mbit
+[2026-12-09T20:41:56.328153+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:10 htb rate 15mbit ceil 15mbit
+[2026-12-09T20:41:56.331093+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:20 htb rate 40mbit ceil 40mbit
+[2026-12-09T20:41:56.333969+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:30 htb rate 100mbit ceil 100mbit
+[2026-12-09T20:41:56.336258+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:41:56.342734+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.20/32 flowid 1:20
+[2026-12-09T20:41:56.345632+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:41:56.646155+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:00.379003+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:42:00.381454+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:42:00.386970+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:42:00.389641+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:42:00.391769+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:42:00.393883+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:42:00.396352+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 20
+[2026-12-09T20:42:00.398377+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:1 htb rate 30mbit ceil 30mbit
+[2026-12-09T20:42:00.400415+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:10 htb rate 25mbit ceil 30mbit prio 1
+[2026-12-09T20:42:00.402152+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:20 htb rate 5mbit ceil 30mbit prio 3
+[2026-12-09T20:42:00.403732+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip protocol 6 0xff match ip sport 5201 0xffff flowid 1:10
+[2026-12-09T20:42:00.406521+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:42:00.706935+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:04.651645+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:42:04.654448+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:42:04.660464+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:42:04.663210+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:42:04.665846+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:42:04.667844+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:42:04.670345+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:07.681477+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:42:08.753800+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set bitrates legacy-2.4 11
+[2026-12-09T20:42:08.756010+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev wlan0 root netem delay 8ms 4ms loss 1.5%
+[2026-12-09T20:42:08.790153+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:11.886322+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:42:12.954404+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev wlan0 root
+[2026-12-09T20:42:12.957075+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set bitrates
+[2026-12-09T20:42:12.958964+05:30] LAB_BG ip netns exec lab_cli1 iperf3 -s -p 5202 -1
+[2026-12-09T20:42:13.259415+05:30] LAB_BG ip netns exec lab_rtr iperf3 -c 10.88.3.10 -p 5202 -u -b 35M -t 4
+[2026-12-09T20:42:13.559891+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:16.565344+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:42:17.633748+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root netem rate 100mbit delay 20ms loss 3%
+[2026-12-09T20:42:17.636412+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 1 -J
+[2026-12-09T20:42:20.809021+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 4 -J
+[2026-12-09T20:42:24.103008+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:42:24.105951+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:42:24.111405+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:42:24.113365+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:42:24.115996+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:42:24.118081+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:42:24.121508+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 20
+[2026-12-09T20:42:24.124799+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:10 htb rate 15mbit ceil 15mbit
+[2026-12-09T20:42:24.127521+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:20 htb rate 100mbit ceil 100mbit
+[2026-12-09T20:42:24.130369+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:42:24.132734+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 4 -J
+[2026-12-09T20:42:27.544064+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -u -b 35M -J
+[2026-12-09T20:42:31.343882+05:30] LAB_CMD ip netns exec lab_rtr tc filter del dev br_lan parent 1:
+[2026-12-09T20:42:31.346513+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip tos 0xb8 0xfc flowid 1:20
+[2026-12-09T20:42:31.348843+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 2 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:42:31.351727+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:42:34.408775+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -S 0xb8 -J
+[2026-12-09T20:42:37.414461+05:30] LAB_CMD ip netns exec lab_rtr tc filter del dev br_lan parent 1:
+[2026-12-09T20:42:37.417130+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:42:37.419677+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.2.11/24 dev veth_c1
+[2026-12-09T20:42:37.422183+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -B 10.88.2.11 -J
+[2026-12-09T20:42:40.440030+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:42:40.442668+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:42:40.447403+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:42:40.449571+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:42:40.451948+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:42:40.454503+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:42:40.457019+05:30] LAB_CMD ip netns del lab_srv
+[2026-12-09T20:42:40.457822+05:30] LAB_CMD ip netns del lab_rtr
+[2026-12-09T20:42:40.458574+05:30] LAB_CMD ip netns del lab_cli1
+[2026-12-09T20:42:40.459767+05:30] LAB_CMD ip netns del lab_cli2
+[2026-12-09T20:42:40.460999+05:30] LAB_CMD modprobe -r mac80211_hwsim
+[2026-12-09T20:42:40.623831+05:30] === CLEANUP ISOLATED LAB COMPLETE ===
+[2026-12-09T20:43:18.368590+05:30] === SETUP ISOLATED LAB ===
+[2026-12-09T20:43:18.368666+05:30] LAB_CMD ip netns del lab_srv
+[2026-12-09T20:43:18.369894+05:30] LAB_CMD ip netns del lab_rtr
+[2026-12-09T20:43:18.371117+05:30] LAB_CMD ip netns del lab_cli1
+[2026-12-09T20:43:18.372118+05:30] LAB_CMD ip netns del lab_cli2
+[2026-12-09T20:43:18.373171+05:30] LAB_CMD modprobe -r mac80211_hwsim
+[2026-12-09T20:43:18.375118+05:30] LAB_CMD ip netns add lab_srv
+[2026-12-09T20:43:18.377078+05:30] LAB_CMD ip netns exec lab_srv ip link set lo up
+[2026-12-09T20:43:18.379520+05:30] LAB_CMD ip netns add lab_rtr
+[2026-12-09T20:43:18.381452+05:30] LAB_CMD ip netns exec lab_rtr ip link set lo up
+[2026-12-09T20:43:18.384435+05:30] LAB_CMD ip netns add lab_cli1
+[2026-12-09T20:43:18.386520+05:30] LAB_CMD ip netns exec lab_cli1 ip link set lo up
+[2026-12-09T20:43:18.388986+05:30] LAB_CMD ip netns add lab_cli2
+[2026-12-09T20:43:18.390461+05:30] LAB_CMD ip netns exec lab_cli2 ip link set lo up
+[2026-12-09T20:43:18.392057+05:30] LAB_CMD ip link add veth_s type veth peer name veth_sr
+[2026-12-09T20:43:18.393359+05:30] LAB_CMD ip link add veth_c1 type veth peer name veth_r1
+[2026-12-09T20:43:18.395080+05:30] LAB_CMD ip link add veth_c2 type veth peer name veth_r2
+[2026-12-09T20:43:18.396636+05:30] LAB_CMD ip link set veth_s netns lab_srv
+[2026-12-09T20:43:18.409848+05:30] LAB_CMD ip link set veth_sr netns lab_rtr
+[2026-12-09T20:43:18.426901+05:30] LAB_CMD ip link set veth_r1 netns lab_rtr
+[2026-12-09T20:43:18.440803+05:30] LAB_CMD ip link set veth_r2 netns lab_rtr
+[2026-12-09T20:43:18.459821+05:30] LAB_CMD ip link set veth_c1 netns lab_cli1
+[2026-12-09T20:43:18.478807+05:30] LAB_CMD ip link set veth_c2 netns lab_cli2
+[2026-12-09T20:43:18.489875+05:30] LAB_CMD ip netns exec lab_srv ip addr add 10.88.1.1/24 dev veth_s
+[2026-12-09T20:43:18.491942+05:30] LAB_CMD ip netns exec lab_srv ip link set veth_s up
+[2026-12-09T20:43:18.494092+05:30] LAB_CMD ip netns exec lab_srv ip route add default via 10.88.1.254
+[2026-12-09T20:43:18.496094+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.1.254/24 dev veth_sr
+[2026-12-09T20:43:18.497802+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_sr up
+[2026-12-09T20:43:18.499178+05:30] LAB_CMD ip netns exec lab_rtr ip link add br_lan type bridge
+[2026-12-09T20:43:18.500896+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.2.254/24 dev br_lan
+[2026-12-09T20:43:18.502547+05:30] LAB_CMD ip netns exec lab_rtr ip link set br_lan up
+[2026-12-09T20:43:18.504354+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r1 master br_lan
+[2026-12-09T20:43:18.505899+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r1 up
+[2026-12-09T20:43:18.507826+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r2 master br_lan
+[2026-12-09T20:43:18.510383+05:30] LAB_CMD ip netns exec lab_rtr ip link set veth_r2 up
+[2026-12-09T20:43:18.512505+05:30] LAB_CMD ip netns exec lab_rtr sysctl -qw net.ipv4.ip_forward=1
+[2026-12-09T20:43:18.515457+05:30] LAB_CMD ip netns exec lab_cli1 ip link set veth_c1 address 02:aa:00:00:01:01
+[2026-12-09T20:43:18.517375+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.2.10/24 dev veth_c1
+[2026-12-09T20:43:18.519396+05:30] LAB_CMD ip netns exec lab_cli1 ip link set veth_c1 up
+[2026-12-09T20:43:18.522052+05:30] LAB_CMD ip netns exec lab_cli1 ip route add default via 10.88.2.254
+[2026-12-09T20:43:18.523951+05:30] LAB_CMD ip netns exec lab_cli2 ip link set veth_c2 address 02:aa:00:00:02:02
+[2026-12-09T20:43:18.525952+05:30] LAB_CMD ip netns exec lab_cli2 ip addr add 10.88.2.20/24 dev veth_c2
+[2026-12-09T20:43:18.527689+05:30] LAB_CMD ip netns exec lab_cli2 ip link set veth_c2 up
+[2026-12-09T20:43:18.529554+05:30] LAB_CMD ip netns exec lab_cli2 ip route add default via 10.88.2.254
+[2026-12-09T20:43:18.531018+05:30] LAB_CMD modprobe mac80211_hwsim radios=2
+[2026-12-09T20:43:18.538107+05:30] LAB_CMD iw phy phy17 set netns name lab_rtr
+[2026-12-09T20:43:18.552011+05:30] LAB_CMD iw phy phy18 set netns name lab_cli1
+[2026-12-09T20:43:18.569822+05:30] LAB_CMD ip netns exec lab_rtr iw dev
+[2026-12-09T20:43:18.574438+05:30] LAB_CMD ip netns exec lab_cli1 iw dev
+[2026-12-09T20:43:18.579578+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set type mp
+[2026-12-09T20:43:18.582216+05:30] LAB_CMD ip netns exec lab_rtr ip link set wlan0 up
+[2026-12-09T20:43:18.584978+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 mesh join labmesh freq 2412 HT20
+[2026-12-09T20:43:18.587606+05:30] LAB_CMD ip netns exec lab_rtr ip addr add 10.88.3.254/24 dev wlan0
+[2026-12-09T20:43:18.589522+05:30] LAB_CMD ip netns exec lab_cli1 iw dev wlan1 set type mp
+[2026-12-09T20:43:18.591537+05:30] LAB_CMD ip netns exec lab_cli1 ip link set wlan1 up
+[2026-12-09T20:43:18.593625+05:30] LAB_CMD ip netns exec lab_cli1 iw dev wlan1 mesh join labmesh freq 2412 HT20
+[2026-12-09T20:43:18.595434+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.3.10/24 dev wlan1
+[2026-12-09T20:43:18.597663+05:30] LAB_CMD ip netns exec lab_cli1 ip route add 10.88.1.2/32 via 10.88.3.254
+[2026-12-09T20:43:18.599537+05:30] LAB_CMD ip netns exec lab_srv ip addr add 10.88.1.2/24 dev veth_s
+[2026-12-09T20:43:20.101554+05:30] LAB_BG ip netns exec lab_srv iperf3 -s -p 5201
+[2026-12-09T20:43:20.102037+05:30] LAB_BG ip netns exec lab_srv iperf3 -s -p 5202
+[2026-12-09T20:43:20.602480+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:23.608815+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.1
+[2026-12-09T20:43:24.682007+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:43:24.684943+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:43:24.690937+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:43:24.693185+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:43:24.695447+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:43:24.697531+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:43:24.699527+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root tbf rate 20mbit burst 32kb latency 50ms
+[2026-12-09T20:43:24.701538+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:27.708286+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:43:28.008824+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:31.891790+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.1
+[2026-12-09T20:43:32.962747+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:43:32.965257+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:43:32.971098+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:43:32.973657+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:43:32.976174+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:43:32.978216+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:43:32.979993+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 30
+[2026-12-09T20:43:32.981414+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:1 htb rate 100mbit
+[2026-12-09T20:43:32.983553+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:10 htb rate 15mbit ceil 15mbit
+[2026-12-09T20:43:32.986087+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:20 htb rate 40mbit ceil 40mbit
+[2026-12-09T20:43:32.988662+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:30 htb rate 100mbit ceil 100mbit
+[2026-12-09T20:43:32.990912+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:43:32.993286+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.20/32 flowid 1:20
+[2026-12-09T20:43:32.995850+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:43:33.296417+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:37.027748+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:43:37.029837+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:43:37.036770+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:43:37.039447+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:43:37.041810+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:43:37.043376+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:43:37.045578+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 20
+[2026-12-09T20:43:37.047744+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:1 htb rate 30mbit ceil 30mbit
+[2026-12-09T20:43:37.049915+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:10 htb rate 25mbit ceil 30mbit prio 1
+[2026-12-09T20:43:37.052487+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1:1 classid 1:20 htb rate 5mbit ceil 30mbit prio 3
+[2026-12-09T20:43:37.054504+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip protocol 6 0xff match ip sport 5201 0xffff flowid 1:10
+[2026-12-09T20:43:37.056555+05:30] LAB_BG ip netns exec lab_cli2 iperf3 -c 10.88.1.1 -p 5202 -t 4 -R -J
+[2026-12-09T20:43:37.356939+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:41.293104+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:43:41.295749+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:43:41.301995+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:43:41.304697+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:43:41.307336+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:43:41.309249+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:43:41.311106+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev wlan0 root netem rate 70mbit delay 1.5ms 0.5ms
+[2026-12-09T20:43:41.313069+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:44.354546+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:43:45.413511+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev wlan0 root netem rate 450mbit delay 1.0ms 0.3ms
+[2026-12-09T20:43:45.415948+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:48.432912+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:43:49.493218+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set bitrates legacy-2.4 11
+[2026-12-09T20:43:49.495546+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev wlan0 root netem rate 8mbit delay 10ms 5ms loss 1.5%
+[2026-12-09T20:43:49.498526+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:52.627742+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:43:53.696061+05:30] LAB_CMD ip netns exec lab_rtr iw dev wlan0 set bitrates
+[2026-12-09T20:43:53.698506+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev wlan0 root netem rate 70mbit delay 2ms 1ms
+[2026-12-09T20:43:53.700988+05:30] LAB_BG ip netns exec lab_cli1 iperf3 -s -p 5202 -1
+[2026-12-09T20:43:54.001563+05:30] LAB_BG ip netns exec lab_rtr iperf3 -c 10.88.3.10 -p 5202 -u -b 50M -t 4
+[2026-12-09T20:43:54.302293+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.2 -p 5201 -t 3 -R -J
+[2026-12-09T20:43:57.364015+05:30] LAB_CMD ip netns exec lab_cli1 ping -n -c 8 -i 0.15 10.88.1.2
+[2026-12-09T20:43:58.425067+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev wlan0 root
+[2026-12-09T20:43:58.427257+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root netem rate 100mbit delay 40ms loss 3%
+[2026-12-09T20:43:58.429867+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 1 -J
+[2026-12-09T20:44:01.764929+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 4 -J
+[2026-12-09T20:44:05.625263+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:44:05.627414+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:44:05.633840+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:44:05.636280+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:44:05.638872+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:44:05.641990+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:44:05.645006+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc replace dev br_lan root handle 1: htb default 20
+[2026-12-09T20:44:05.647980+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:10 htb rate 15mbit ceil 15mbit
+[2026-12-09T20:44:05.650247+05:30] LAB_CMD ip netns exec lab_rtr tc class add dev br_lan parent 1: classid 1:20 htb rate 100mbit ceil 100mbit
+[2026-12-09T20:44:05.652868+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:44:05.655438+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -P 4 -J
+[2026-12-09T20:44:09.073810+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -u -b 35M -J
+[2026-12-09T20:44:12.873471+05:30] LAB_CMD ip netns exec lab_rtr tc filter del dev br_lan parent 1:
+[2026-12-09T20:44:12.875954+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip tos 0xb8 0xfc flowid 1:20
+[2026-12-09T20:44:12.877995+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 2 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:44:12.880439+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -J
+[2026-12-09T20:44:15.929372+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -S 0xb8 -J
+[2026-12-09T20:44:18.939609+05:30] LAB_CMD ip netns exec lab_rtr tc filter del dev br_lan parent 1:
+[2026-12-09T20:44:18.942140+05:30] LAB_CMD ip netns exec lab_rtr tc filter add dev br_lan protocol ip parent 1: prio 1 u32 match ip dst 10.88.2.10/32 flowid 1:10
+[2026-12-09T20:44:18.944224+05:30] LAB_CMD ip netns exec lab_cli1 ip addr add 10.88.2.11/24 dev veth_c1
+[2026-12-09T20:44:18.946167+05:30] LAB_CMD ip netns exec lab_cli1 iperf3 -c 10.88.1.1 -p 5201 -t 3 -R -B 10.88.2.11 -J
+[2026-12-09T20:44:21.963608+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_sr root
+[2026-12-09T20:44:21.966610+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_rs root
+[2026-12-09T20:44:21.972452+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev br_lan root
+[2026-12-09T20:44:21.974231+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r1 root
+[2026-12-09T20:44:21.976280+05:30] LAB_CMD ip netns exec lab_rtr tc qdisc del dev veth_r2 root
+[2026-12-09T20:44:21.977967+05:30] LAB_CMD ip netns exec lab_srv tc qdisc del dev veth_s root
+[2026-12-09T20:44:21.980552+05:30] LAB_CMD ip netns del lab_srv
+[2026-12-09T20:44:21.981331+05:30] LAB_CMD ip netns del lab_rtr
+[2026-12-09T20:44:21.982431+05:30] LAB_CMD ip netns del lab_cli1
+[2026-12-09T20:44:21.983452+05:30] LAB_CMD ip netns del lab_cli2
+[2026-12-09T20:44:21.984743+05:30] LAB_CMD modprobe -r mac80211_hwsim
+[2026-12-09T20:44:22.134202+05:30] === CLEANUP ISOLATED LAB COMPLETE ===
+[2026-12-09T20:46:28.765950+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T20:46:30.789074+05:30] APP SPEED_TEST dl=https://speed.cloudflare.com/__down?bytes=50000000 streams=1 dur=3s
+[2026-12-09T20:47:45.153942+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T20:47:47.177346+05:30] APP SPEED_TEST dl=https://speed.cloudflare.com/__down?bytes=50000000 streams=1 dur=3s
+[2026-12-09T20:56:13.044869+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T20:56:15.075823+05:30] APP SPEED_TEST dl=https://speed.cloudflare.com/__down?bytes=50000000 streams=1 dur=3s
+[2026-12-09T20:56:44.781968+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T20:56:46.803560+05:30] APP SPEED_TEST dl=http://127.0.0.1:32829/payload.bin streams=1 dur=3s
+[2026-12-09T22:02:21.343951+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T22:02:23.366242+05:30] APP SPEED_TEST dl=http://127.0.0.1:44013/payload.bin streams=1 dur=3s
+[2026-12-09T22:02:59.675689+05:30] APP IPERF3 127.0.0.1:15201 -t 2 -P 1 --connect-timeout 3000 -J -R
+[2026-12-09T22:03:01.720900+05:30] APP SPEED_TEST dl=http://127.0.0.1:37285/payload.bin streams=1 dur=3s

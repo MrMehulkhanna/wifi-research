@@ -1,0 +1,36 @@
+category,test_name,primary_value,secondary_value,loss_or_err,details
+idle_ping,gateway,2.26,0.578,0.0,min=1.463 max=3.547 ipdv=0.659
+idle_ping,cloudflare,10.803,2.205,0.0,min=8.704 max=15.43 ipdv=1.889
+idle_ping,google,15.149,1.497,0.0,min=13.143 max=19.3 ipdv=1.31
+dns,systemd-resolved-stub,15.42,144.67,2,server=127.0.0.53 uncached_avg=248.57
+dns,dhcp-primary,5.17,98.46,2,server=10.0.0.53 uncached_avg=256.01
+dns,dhcp-secondary-google,35.82,385.13,3,server=8.8.8.8 uncached_avg=1116.62
+dns,cloudflare,90.0,110.37,2,server=1.1.1.1 uncached_avg=186.95
+dns,quad9,192.18,496.39,3,server=9.9.9.9 uncached_avg=915.76
+curl_single,http://speed.cloudflare.com/__down?bytes=25000000,14.496,0.067359,28,ip=162.159.140.220 tls=0.000000
+curl_single,https://speed.cloudflare.com/__down?bytes=25000000,13.375,0.110159,28,ip=162.159.140.220 tls=0.060213
+curl_single,https://fsn1-speed.hetzner.com/100MB.bin,0.393,2.201008,28,ip=78.46.170.2 tls=1.747352
+curl_single,https://sin-speed.hetzner.com/100MB.bin,0.835,0.779900,28,ip=5.223.7.195 tls=0.528646
+curl_single,https://proof.ovh.net/files/100Mb.dat,4.833,1.076971,28,ip=141.95.207.211 tls=0.867090
+curl_single,https://speed.cloudflare.com/__up,13.99,0.047158,0,ip=172.66.0.218 tls=0.034308
+curl_parallel,1streams,13.938,0.033,0,retrans=1/3024
+curl_parallel,4streams,13.618,0.06,0,retrans=2/3358
+curl_parallel,8streams,13.419,0.0,0,retrans=0/3949
+loaded_latency,dl_load_gw,2.331,1.728,0.0,max=11.428
+loaded_latency,dl_load_ext,26.715,32.71,0.0,max=197.887
+loaded_latency,ul_load_gw,3.004,1.904,2.5,max=9.85
+loaded_latency,ul_load_ext,13.381,4.697,12.5,max=35.804
+speedtest_cli,run1_Regional-Test-Server-1,5.804,7.6,1800000.0,isp=ISP-A
+speedtest_cli,run2_Regional-Test-Server-1,5.755,13.744,1800000.0,isp=ISP-A
+speedtest_cli,run3_Regional-Test-Server-1,8.256,4.856,1800000.0,isp=ISP-A
+iperf3,ping.online.net_None,,,,intervals=None
+iperf3,iperf3.moji.fr_None,,,,intervals=None
+iperf3,iperf.he.net_None,,,,intervals=None
+iperf3,iperf.astra.in.ua_None,,,,intervals=None
+iperf3,la.speedtest.clouvider.net_None,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_tcp_dl_1stream,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_tcp_dl_4stream,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_tcp_ul_1stream,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_tcp_ul_4stream,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_udp_dl_100m,,,,intervals=None
+iperf3,lon.speedtest.clouvider.net_udp_ul_100m,,,,intervals=None

@@ -1,0 +1,223 @@
+{
+  "timestamp": "2026-12-09T20:44:21.980049+05:30",
+  "experiments": [
+    {
+      "exp": "1_unrestricted_wired_veth",
+      "expected_mbps": "uncapped_veth",
+      "measured_mbps": 86582.01,
+      "rtt_avg_ms": 0.049,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Uncapped wired reference",
+      "details": {
+        "sent_mbps": 86579.37,
+        "recv_mbps": 86582.01,
+        "retransmits": 185
+      }
+    },
+    {
+      "exp": "2a_global_cap_20m_solo",
+      "expected_mbps": 20.0,
+      "measured_mbps": 18.87,
+      "rtt_avg_ms": 0.059,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Solo shows 20 Mbps ceiling; indistinguishable from per-device without 2nd client",
+      "details": {
+        "sent_mbps": 23.41,
+        "recv_mbps": 18.87,
+        "retransmits": 356
+      }
+    },
+    {
+      "exp": "2b_global_cap_20m_concurrent_2cli",
+      "expected_mbps": 10.0,
+      "measured_mbps": 15.37,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Requires 2nd client/router view: c1=15.37, c2=6.55, sum=21.92",
+      "details": {
+        "c1": {
+          "sent_mbps": 18.37,
+          "recv_mbps": 15.37,
+          "retransmits": 12
+        },
+        "c2_mbps": 6.55
+      }
+    },
+    {
+      "exp": "3_per_device_cap_15m_vs_40m",
+      "expected_mbps": 15.0,
+      "measured_mbps": 14.33,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Requires 2nd device/router view: c1=14.33 vs c2=38.27",
+      "details": {
+        "c1": {
+          "sent_mbps": 19.57,
+          "recv_mbps": 14.33,
+          "retransmits": 0
+        },
+        "c2_mbps": 38.27
+      }
+    },
+    {
+      "exp": "4_qos_priority_high_vs_low",
+      "expected_mbps": 25.0,
+      "measured_mbps": 23.76,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Identifiable via multi-port/DSCP differential: prio1=23.76 vs prio3=10.22",
+      "details": {
+        "prio1": {
+          "sent_mbps": 29.7,
+          "recv_mbps": 23.76,
+          "retransmits": 1
+        },
+        "prio3_mbps": 10.22
+      }
+    },
+    {
+      "exp": "5a_wireless_hwsim_24ghz_ht20",
+      "expected_mbps": 70.0,
+      "measured_mbps": 66.74,
+      "rtt_avg_ms": 1.639,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "2.4 GHz HT20 PHY ceiling observable via iw/PHY",
+      "details": {
+        "sent_mbps": 70.19,
+        "recv_mbps": 66.74,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "5b_wireless_hwsim_5ghz_vht80",
+      "expected_mbps": 450.0,
+      "measured_mbps": 429.84,
+      "rtt_avg_ms": 1.178,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "5 GHz VHT80 PHY ceiling observable via iw/PHY",
+      "details": {
+        "sent_mbps": 436.64,
+        "recv_mbps": 429.84,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "5c_wireless_weak_signal_8m_jitter",
+      "expected_mbps": 8.0,
+      "measured_mbps": 7.34,
+      "rtt_avg_ms": 11.216,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Client sees low RSSI/MCS + retries + RTT jitter",
+      "details": {
+        "sent_mbps": 8.7,
+        "recv_mbps": 7.34,
+        "retransmits": 26
+      }
+    },
+    {
+      "exp": "5d_wireless_congested_airtime",
+      "expected_mbps": 20.0,
+      "measured_mbps": 17.82,
+      "rtt_avg_ms": 3.205,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Observable via high BSS channel_util + RTT jitter",
+      "details": {
+        "sent_mbps": 19.2,
+        "recv_mbps": 17.82,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "6a_packet_loss_3pct_40ms_1stream",
+      "expected_mbps": 100.0,
+      "measured_mbps": 84.91,
+      "rtt_avg_ms": 40.0,
+      "loss_pct": 3.0,
+      "identifiable_by_client": "Client sees high TCP retransmissions & multi-stream scaling",
+      "details": {
+        "sent_mbps": 116.2,
+        "recv_mbps": 84.91,
+        "retransmits": 724
+      }
+    },
+    {
+      "exp": "6b_packet_loss_3pct_40ms_4stream",
+      "expected_mbps": 100.0,
+      "measured_mbps": 88.75,
+      "rtt_avg_ms": 40.0,
+      "loss_pct": 3.0,
+      "identifiable_by_client": "4 streams scale above 1 stream when loss, not shaper, limits TCP",
+      "details": {
+        "sent_mbps": 132.07,
+        "recv_mbps": 88.75,
+        "retransmits": 727
+      }
+    },
+    {
+      "exp": "10D_hardened_15m_vs_4stream_tcp",
+      "expected_mbps": 15.0,
+      "measured_mbps": 13.98,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Policy robust: 4 TCP streams remain clamped at 15 Mbps",
+      "details": {
+        "sent_mbps": 29.36,
+        "recv_mbps": 13.98,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "10D_hardened_15m_vs_35m_udp",
+      "expected_mbps": 15.0,
+      "measured_mbps": 14.58,
+      "rtt_avg_ms": 0.144,
+      "loss_pct": 31.84,
+      "identifiable_by_client": "Policy robust: UDP excess dropped cleanly to ~15 Mbps",
+      "details": {
+        "sent_mbps": 35.0,
+        "recv_mbps": 14.58,
+        "lost_percent": 31.84,
+        "jitter_ms": 0.144
+      }
+    },
+    {
+      "exp": "10D_weak_dscp_trust_normal",
+      "expected_mbps": 15.0,
+      "measured_mbps": 14.33,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Normal traffic hits 15m class",
+      "details": {
+        "sent_mbps": 18.52,
+        "recv_mbps": 14.33,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "10D_weak_dscp_trust_ef_marked",
+      "expected_mbps": 15.0,
+      "measured_mbps": 95.4,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Config weakness: trusting client DSCP 0xb8 lets flow enter 100m class",
+      "details": {
+        "sent_mbps": 102.04,
+        "recv_mbps": 95.4,
+        "retransmits": 0
+      }
+    },
+    {
+      "exp": "10D_weak_single_ip_filter_alias",
+      "expected_mbps": 15.0,
+      "measured_mbps": 95.41,
+      "rtt_avg_ms": null,
+      "loss_pct": 0.0,
+      "identifiable_by_client": "Config weakness: shaping single /32 without L2/VLAN/default-drop leaks unmapped IPs to default 100m class",
+      "details": {
+        "sent_mbps": 101.7,
+        "recv_mbps": 95.41,
+        "retransmits": 0
+      }
+    }
+  ]
+}

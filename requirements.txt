@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn>=0.34.0
+pydantic>=2.10.0
+aiosqlite>=0.20.0
+plotly>=6.0.0
+websockets>=14.0
+dnspython>=2.7.0
+httpx>=0.28.0
+psutil>=6.0.0
+pytest>=8.0.0

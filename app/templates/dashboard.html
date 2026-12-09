@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wi-Fi Bandwidth &amp; Rate-Limit Research Dashboard</title>
+  <script src="/static/plotly.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b101b;
+      --card: #131b2e;
+      --border: #23314f;
+      --text: #e6edf7;
+      --muted: #8ea0c0;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    h1, h2, h3 { margin: 0 0 10px 0; font-weight: 600; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-size: 12px; background: #1e293b; border: 1px solid var(--border); color: var(--accent);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .metric-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .metric-val { font-size: 24px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .metric-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .chart-box { height: 320px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+    button {
+      background: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 9px 14px;
+      font-weight: 600; cursor: pointer; font-size: 13px;
+    }
+    button:hover { background: #0369a1; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    code { background: #090d16; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #93c5fd; word-break: break-all; }
+    .pill-confirmed { color: var(--bad); font-weight: 700; }
+    .pill-ok { color: var(--ok); font-weight: 700; }
+    .pill-warn { color: var(--warn); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Wi-Fi Bandwidth Investigation &amp; Rate-Limit Diagnostics</h1>
+      <div class="metric-sub" id="sub-status">Connecting to live WebSocket telemetry (127.0.0.1)...</div>
+    </div>
+    <div>
+      <span class="badge" id="ws-badge">WS: connecting</span>
+      <span class="badge" id="cap-badge">No Client Cap Enforced</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-speed" onclick="runSpeedTest()">Run Uncapped HTTP Speed Test</button>
+    <button id="btn-iperf-dl" onclick="runIperfTest(true)">Run iperf3 TCP Download</button>
+    <button id="btn-iperf-ul" onclick="runIperfTest(false)">Run iperf3 TCP Upload</button>
+    <button onclick="refreshAll()">Refresh Analysis</button>
+    <span class="metric-sub" id="test-status"></span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="metric-label">Latest / Live Download</div>
+      <div class="metric-val" id="m-dl">-- Mbps</div>
+      <div class="metric-sub" id="m-dl-sub">Live RX: -- Mbps</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Latest / Live Upload</div>
+      <div class="metric-val" id="m-ul">-- Mbps</div>
+      <div class="metric-sub" id="m-ul-sub">Live TX: -- Mbps</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Wi-Fi Signal &amp; PHY</div>
+      <div class="metric-val" id="m-sig">-- dBm</div>
+      <div class="metric-sub" id="m-phy">TX/RX PHY: --</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Frequency &amp; Channel</div>
+      <div class="metric-val" id="m-freq">--</div>
+      <div class="metric-sub" id="m-chan">BSSID / Util: --</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Gateway &amp; WAN Latency</div>
+      <div class="metric-val" id="m-rtt">-- ms</div>
+      <div class="metric-sub" id="m-jit">Jitter / Loss: --</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Rate-Limit Verdict</div>
+      <div class="metric-val" id="m-cap" style="color: var(--warn);">--</div>
+      <div class="metric-sub" id="m-cap-sub">Power Save / CC: --</div>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div class="card">
+      <h3>Historical Throughput vs. PHY Headroom</h3>
+      <div id="chart-history" class="chart-box"></div>
+    </div>
+    <div class="card">
+      <h3>Token-Bucket Burst vs. Steady-State Profile (200ms)</h3>
+      <div id="chart-burst" class="chart-box"></div>
+    </div>
+    <div class="card">
+      <h3>Optimization States: Throughput &amp; Retransmissions</h3>
+      <div id="chart-opt" class="chart-box"></div>
+    </div>
+    <div class="card">
+      <h3>Latency, Jitter &amp; Packet-Loss History</h3>
+      <div id="chart-loss" class="chart-box"></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <h3>Rate-Limit Forensic Classifications</h3>
+      <table id="tbl-rl">
+        <thead><tr><th>Mechanism</th><th>Classification</th><th>Evidence</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>MAC Identity &amp; Device Policy</h3>
+      <div id="device-policy-box" class="metric-sub" style="line-height: 1.6;"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 18px;">
+    <h3>Legitimate Client-Side Optimizations (With Rollback Commands)</h3>
+    <table id="tbl-recs">
+      <thead><tr><th>Optimization</th><th>Status</th><th>Mechanism &amp; Risks</th><th>Exact Command &amp; Rollback</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const plotLayoutBase = {
+      paper_bgcolor: "#131b2e",
+      plot_bgcolor: "#0e1525",
+      font: { color: "#e6edf7", size: 11 },
+      margin: { t: 20, r: 20, b: 40, l: 48 },
+      xaxis: { gridcolor: "#1e293b" },
+      yaxis: { gridcolor: "#1e293b" },
+      legend: { orientation: "h", y: -0.22 }
+    };
+
+    async function refreshAll() {
+      const [status, history, rl, dev, recs] = await Promise.all([
+        fetch("/api/network/status").then(r => r.json()),
+        fetch("/api/tests/history?limit=60").then(r => r.json()),
+        fetch("/api/analysis/rate-limit").then(r => r.json()),
+        fetch("/api/analysis/device-policy").then(r => r.json()),
+        fetch("/api/analysis/recommendations").then(r => r.json())
+      ]);
+
+      const w = status.wifi || {};
+      document.getElementById("sub-status").textContent =
+        `Interface: ${w.interface || "wlo1"} | SSID: ${w.ssid || "-"} | Gateway: ${status.default_gateway || "-"} | DNS: ${(status.dns_servers || []).join(", ")}`;
+      document.getElementById("m-sig").textContent = w.signal_dbm != null ? `${w.signal_dbm} dBm` : "--";
+      document.getElementById("m-phy").textContent =
+        `TX ${w.tx_bitrate_mbps || "-"} / RX ${w.rx_bitrate_mbps || "-"} Mbit/s (${w.mcs_info || ""})`;
+      document.getElementById("m-freq").textContent = w.freq_mhz ? `${w.freq_mhz} MHz (Ch ${w.channel})` : "--";
+      document.getElementById("m-chan").textContent =
+        `Width ${w.channel_width_mhz || "-"} MHz | BSSID ${w.bssid || "-"} | Util ${w.bss_channel_util_pct ?? "-"}%`;
+      document.getElementById("m-cap").textContent =
+        rl.speed_cap_detected ? `~${rl.estimated_sustained_cap_mbps.download} Mbps Cap` : "Uncapped";
+      document.getElementById("m-cap-sub").textContent =
+        `PS: ${w.power_save || "-"} | CC: ${status.tcp_congestion_control || "-"} | Local tc cap: ${status.local_tc_cap_detected}`;
+
+      const latestDl = history.find(h => h.download_mbps != null);
+      const latestUl = history.find(h => h.upload_mbps != null);
+      if (latestDl) document.getElementById("m-dl").textContent = `${latestDl.download_mbps} Mbps`;
+      if (latestUl) document.getElementById("m-ul").textContent = `${latestUl.upload_mbps} Mbps`;
+
+      // History chart (chronological)
+      const histChron = [...history].reverse();
+      Plotly.newPlot("chart-history", [
+        { x: histChron.map((_, i) => i + 1), y: histChron.map(h => h.download_mbps), name: "Download Mbps", type: "scatter", mode: "lines+markers", line: { color: "#38bdf8" } },
+        { x: histChron.map((_, i) => i + 1), y: histChron.map(h => h.upload_mbps), name: "Upload Mbps", type: "scatter", mode: "lines+markers", line: { color: "#22c55e" } },
+      ], { ...plotLayoutBase, xaxis: { ...plotLayoutBase.xaxis, title: "Test Index" }, yaxis: { ...plotLayoutBase.yaxis, title: "Mbps" } }, { responsive: true });
+
+      // Burst waveform
+      const bSamples = (rl.token_bucket_burst_evidence && rl.token_bucket_burst_evidence.samples) || [];
+      Plotly.newPlot("chart-burst", [
+        { x: bSamples.map(s => s.t_s), y: bSamples.map(s => s.interval_mbps), name: "Instant 200ms Mbps", type: "scatter", mode: "lines+markers", line: { color: "#f59e0b" } },
+        { x: bSamples.map(s => s.t_s), y: bSamples.map(s => s.cum_mbps), name: "Cumulative Avg Mbps", type: "scatter", mode: "lines", line: { color: "#38bdf8", dash: "dot" } }
+      ], { ...plotLayoutBase, xaxis: { ...plotLayoutBase.xaxis, title: "Seconds" }, yaxis: { ...plotLayoutBase.yaxis, title: "Mbps" } }, { responsive: true });
+
+      // Optimization state chart
+      const optStates = rl.optimization_states || [];
+      Plotly.newPlot("chart-opt", [
+        { x: optStates.map(s => s.state), y: optStates.map(s => s.cf_download.avg_mbps), name: "CF DL Mbps", type: "bar", marker: { color: "#38bdf8" } },
+        { x: optStates.map(s => s.state), y: optStates.map(s => s.cf_upload.upload_mbps), name: "CF UL Mbps", type: "bar", marker: { color: "#22c55e" } },
+        { x: optStates.map(s => s.state), y: optStates.map(s => s.cf_upload.tcp_info.total_retrans), name: "UL Retrans", type: "scatter", yaxis: "y2", mode: "lines+markers", line: { color: "#ef4444" } }
+      ], {
+        ...plotLayoutBase,
+        barmode: "group",
+        yaxis: { ...plotLayoutBase.yaxis, title: "Mbps" },
+        yaxis2: { title: "Retransmits", overlaying: "y", side: "right", showgrid: false }
+      }, { responsive: true });
+
+      // Packet loss & latency history
+      Plotly.newPlot("chart-loss", [
+        { x: histChron.map(h => h.test_type), y: histChron.map(h => h.loss_pct), name: "Loss %", type: "bar", marker: { color: "#ef4444" } },
+        { x: histChron.map(h => h.test_type), y: histChron.map(h => h.rtt_ms), name: "RTT ms", type: "scatter", yaxis: "y2", mode: "lines+markers", line: { color: "#a78bfa" } }
+      ], {
+        ...plotLayoutBase,
+        yaxis: { ...plotLayoutBase.yaxis, title: "Packet Loss %" },
+        yaxis2: { title: "RTT (ms)", overlaying: "y", side: "right", showgrid: false }
+      }, { responsive: true });
+
+      // Rate-limit table
+      const rlBody = document.querySelector("#tbl-rl tbody");
+      rlBody.innerHTML = "";
+      for (const c of rl.classifications || []) {
+        const cls = c.status.includes("Confirmed") ? "pill-confirmed" : (c.status.includes("Not") ? "pill-ok" : "pill-warn");
+        rlBody.insertAdjacentHTML("beforeend",
+          `<tr><td>${c.mechanism}</td><td class="${cls}">${c.status}</td><td>${c.evidence}</td></tr>`);
+      }
+
+      // Device policy box
+      const dp = document.getElementById("device-policy-box");
+      dp.innerHTML = `
+        <div><strong>Active MAC:</strong> <code>${dev.current_mac}</code> (Permanent: <code>${dev.permanent_mac}</code>, Matches Perm: ${dev.mac_matches_permanent})</div>
+        <div><strong>Locally Administered Bit:</strong> ${dev.locally_administered_bit_set} | <strong>NM Mode:</strong> ${dev.nm_randomization_mode}</div>
+        <div><strong>Gateway:</strong> ${dev.gateway_ip} (<code>${dev.gateway_mac}</code>) | <strong>DHCP Opt 224:</strong> <code>${dev.dhcp_option_224_gateway_id}</code></div>
+        <div><strong>Multi-WAN Egress IPs:</strong> ${(dev.egress_ips_observed || []).join(", ")}</div>
+        <div><strong>Router DHCP Table Unauthenticated:</strong> ${dev.router_dhcp_table_exposed_unauthenticated}</div>
+        <ul>${(dev.assessment?.findings || []).map(f => `<li>${f}</li>`).join("")}</ul>
+      `;
+
+      // Recommendations table
+      const recBody = document.querySelector("#tbl-recs tbody");
+      recBody.innerHTML = "";
+      for (const r of recs.client_side_recommendations || []) {
+        recBody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td><strong>${r.title}</strong></td>
+            <td>${r.applied_currently ? '<span class="pill-ok">Applied</span>' : '<span class="pill-warn">Optional</span>'}</td>
+            <td>${r.mechanism}<br/><span style="color:#94a3b8;">Risk: ${r.risks}</span></td>
+            <td>Cmd: <code>${r.exact_command}</code><br/>Rollback: <code>${r.rollback_command}</code></td>
+          </tr>`);
+      }
+    }
+
+    async function runSpeedTest() {
+      const btn = document.getElementById("btn-speed");
+      btn.disabled = true;
+      document.getElementById("test-status").textContent = "Running uncapped HTTP speed test...";
+      try {
+        const res = await fetch("/api/tests/speed", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) }).then(r => r.json());
+        document.getElementById("test-status").textContent = `Done: DL ${res.download_mbps} Mbps / UL ${res.upload_mbps} Mbps`;
+        await refreshAll();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function runIperfTest(reverse) {
+      const btn = document.getElementById(reverse ? "btn-iperf-dl" : "btn-iperf-ul");
+      btn.disabled = true;
+      document.getElementById("test-status").textContent = `Running iperf3 ${reverse ? "download" : "upload"}...`;
+      try {
+        const res = await fetch("/api/tests/iperf", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reverse, duration_s: 5, parallel: 1 })
+        }).then(r => r.json());
+        document.getElementById("test-status").textContent =
+          `iperf3 (${res.target}): DL=${res.download_mbps ?? "-"} UL=${res.upload_mbps ?? "-"} Mbps`;
+        await refreshAll();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const ws = new WebSocket(`${proto}://${location.host}/ws/telemetry`);
+      ws.onopen = () => { document.getElementById("ws-badge").textContent = "WS: live"; };
+      ws.onmessage = (ev) => {
+        const m = JSON.parse(ev.data);
+        document.getElementById("m-dl-sub").textContent = `Live RX: ${m.live_rx_mbps} Mbps`;
+        document.getElementById("m-ul-sub").textContent = `Live TX: ${m.live_tx_mbps} Mbps`;
+        if (m.signal_dbm != null) document.getElementById("m-sig").textContent = `${m.signal_dbm} dBm`;
+        if (m.gateway_rtt_ms != null) {
+          document.getElementById("m-rtt").textContent = `${m.gateway_rtt_ms} ms (GW) / ${m.external_rtt_ms ?? "-"} ms`;
+          document.getElementById("m-jit").textContent = `Jitter ${m.gateway_jitter_ms ?? "-"} ms | Ext Loss ${m.external_loss_pct ?? "-"}%`;
+        }
+      };
+      ws.onclose = () => {
+        document.getElementById("ws-badge").textContent = "WS: reconnecting";
+        setTimeout(connectWS, 3000);
+      };
+    }
+
+    refreshAll();
+    connectWS();
+  </script>
+</body>
+</html>

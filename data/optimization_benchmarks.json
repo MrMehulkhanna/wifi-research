@@ -1,0 +1,416 @@
+{
+  "timestamp": "2026-12-09T20:38:18.495690+05:30",
+  "idle_background": {
+    "window_s": 3.0,
+    "idle_rx_kbps": 4922.9,
+    "idle_tx_kbps": 11.39
+  },
+  "states": [
+    {
+      "state": "S0_baseline_ps_on_bbr",
+      "config": {
+        "power_save": "Power save: on",
+        "tcp_cc": "bbr",
+        "cpu_governor": "powersave",
+        "qdisc": "qdisc noqueue 0: root refcnt 2",
+        "signal_dbm": -40,
+        "rx_mbps": 866.7,
+        "tx_mbps": 866.7,
+        "tx_retries_cum": 5
+      },
+      "tx_retries_delta": 2,
+      "gw_ping": {
+        "host": "10.0.0.1",
+        "loss_pct": 0.0,
+        "min_ms": 1.23,
+        "avg_ms": 2.09,
+        "p95_ms": 3.11,
+        "max_ms": 3.49,
+        "mdev_ms": 0.59
+      },
+      "ext_ping": {
+        "host": "1.1.1.1",
+        "loss_pct": 0.0,
+        "min_ms": 8.55,
+        "avg_ms": 26.547,
+        "p95_ms": 73.0,
+        "max_ms": 195.0,
+        "mdev_ms": 45.42
+      },
+      "cf_download": {
+        "runs_mbps": [
+          14.274,
+          13.288,
+          13.123
+        ],
+        "avg_mbps": 13.562,
+        "max_mbps": 14.274,
+        "stdev_mbps": 0.622,
+        "tcp_retrans": 243,
+        "tcp_out_segs": 7907
+      },
+      "cf_upload": {
+        "upload_mbps": 15.548,
+        "duration_s": 6.474,
+        "tcp_info": {
+          "rtt_ms": 20.84,
+          "snd_cwnd": 332,
+          "total_retrans": 903,
+          "delivery_rate_mbps": 52.06,
+          "min_rtt_ms": 1.0,
+          "bytes_acked": 12534105
+        },
+        "loaded_ping_1111": {
+          "host": "1.1.1.1",
+          "loss_pct": 33.3333,
+          "min_ms": 10.5,
+          "avg_ms": 14.06,
+          "p95_ms": 20.0,
+          "max_ms": 33.3,
+          "mdev_ms": 5.528
+        }
+      },
+      "iperf3_tcp": {
+        "tcp_dl_1": {
+          "host": "iperf3.moji.fr:5205",
+          "sent_mbps": 8.932,
+          "recv_mbps": 6.815,
+          "retransmits": 50
+        },
+        "tcp_ul_1": {
+          "host": "iperf3.moji.fr:5205",
+          "sent_mbps": 9.61,
+          "recv_mbps": 5.405,
+          "retransmits": 2674
+        }
+      }
+    },
+    {
+      "state": "S1_ps_off_bbr",
+      "config": {
+        "power_save": "Power save: off",
+        "tcp_cc": "bbr",
+        "cpu_governor": "powersave",
+        "qdisc": "qdisc noqueue 0: root refcnt 2",
+        "signal_dbm": -38,
+        "rx_mbps": 866.7,
+        "tx_mbps": 866.7,
+        "tx_retries_cum": 7
+      },
+      "tx_retries_delta": 0,
+      "gw_ping": {
+        "host": "10.0.0.1",
+        "loss_pct": 0.0,
+        "min_ms": 0.953,
+        "avg_ms": 1.895,
+        "p95_ms": 2.65,
+        "max_ms": 3.58,
+        "mdev_ms": 0.598
+      },
+      "ext_ping": {
+        "host": "1.1.1.1",
+        "loss_pct": 0.0,
+        "min_ms": 8.45,
+        "avg_ms": 9.82,
+        "p95_ms": 11.1,
+        "max_ms": 23.5,
+        "mdev_ms": 2.743
+      },
+      "cf_download": {
+        "runs_mbps": [
+          14.645,
+          13.761,
+          13.041
+        ],
+        "avg_mbps": 13.816,
+        "max_mbps": 14.645,
+        "stdev_mbps": 0.803,
+        "tcp_retrans": 16,
+        "tcp_out_segs": 8677
+      },
+      "cf_upload": {
+        "upload_mbps": 16.115,
+        "duration_s": 6.247,
+        "tcp_info": {
+          "rtt_ms": 10.48,
+          "snd_cwnd": 390,
+          "total_retrans": 990,
+          "delivery_rate_mbps": 14.41,
+          "min_rtt_ms": 1.0,
+          "bytes_acked": 12533217
+        },
+        "loaded_ping_1111": {
+          "host": "1.1.1.1",
+          "loss_pct": 20.0,
+          "min_ms": 8.44,
+          "avg_ms": 41.538,
+          "p95_ms": 167.0,
+          "max_ms": 253.0,
+          "mdev_ms": 70.236
+        }
+      },
+      "iperf3_tcp": {
+        "tcp_dl_1": {
+          "host": "lon.speedtest.clouvider.net:5204",
+          "sent_mbps": 0.818,
+          "recv_mbps": 0.524,
+          "retransmits": 10
+        },
+        "tcp_ul_1": {
+          "host": "iperf3.moji.fr:5202",
+          "sent_mbps": 6.64,
+          "recv_mbps": 5.575,
+          "retransmits": 1086
+        }
+      }
+    },
+    {
+      "state": "S2_ps_off_cubic",
+      "config": {
+        "power_save": "Power save: off",
+        "tcp_cc": "cubic",
+        "cpu_governor": "powersave",
+        "qdisc": "qdisc noqueue 0: root refcnt 2",
+        "signal_dbm": -39,
+        "rx_mbps": 866.7,
+        "tx_mbps": 866.7,
+        "tx_retries_cum": 7
+      },
+      "tx_retries_delta": 1,
+      "gw_ping": {
+        "host": "10.0.0.1",
+        "loss_pct": 0.0,
+        "min_ms": 1.04,
+        "avg_ms": 1.973,
+        "p95_ms": 3.49,
+        "max_ms": 4.87,
+        "mdev_ms": 0.888
+      },
+      "ext_ping": {
+        "host": "1.1.1.1",
+        "loss_pct": 0.0,
+        "min_ms": 8.55,
+        "avg_ms": 12.222,
+        "p95_ms": 15.4,
+        "max_ms": 43.8,
+        "mdev_ms": 6.656
+      },
+      "cf_download": {
+        "runs_mbps": [
+          14.172,
+          13.524,
+          12.688
+        ],
+        "avg_mbps": 13.461,
+        "max_mbps": 14.172,
+        "stdev_mbps": 0.744,
+        "tcp_retrans": 58,
+        "tcp_out_segs": 9585
+      },
+      "cf_upload": {
+        "upload_mbps": 14.481,
+        "duration_s": 6.952,
+        "tcp_info": {
+          "rtt_ms": 37.33,
+          "snd_cwnd": 56,
+          "total_retrans": 74,
+          "delivery_rate_mbps": 6.41,
+          "min_rtt_ms": 1.21,
+          "bytes_acked": 12468425
+        },
+        "loaded_ping_1111": {
+          "host": "1.1.1.1",
+          "loss_pct": 23.3333,
+          "min_ms": 8.48,
+          "avg_ms": 11.824,
+          "p95_ms": 20.4,
+          "max_ms": 24.9,
+          "mdev_ms": 4.919
+        }
+      },
+      "iperf3_tcp": {
+        "tcp_dl_1": {
+          "host": "ping.online.net:5202",
+          "sent_mbps": 22.519,
+          "recv_mbps": 12.058,
+          "retransmits": 1661
+        },
+        "tcp_ul_1": {
+          "host": "ping.online.net:5202",
+          "sent_mbps": 8.562,
+          "recv_mbps": 8.458,
+          "retransmits": 151
+        }
+      }
+    },
+    {
+      "state": "S3_ps_off_cubic_cpugov_perf",
+      "config": {
+        "power_save": "Power save: off",
+        "tcp_cc": "cubic",
+        "cpu_governor": "performance",
+        "qdisc": "qdisc noqueue 0: root refcnt 2",
+        "signal_dbm": -39,
+        "rx_mbps": 866.7,
+        "tx_mbps": 866.7,
+        "tx_retries_cum": 8
+      },
+      "tx_retries_delta": 0,
+      "gw_ping": {
+        "host": "10.0.0.1",
+        "loss_pct": 0.0,
+        "min_ms": 1.1,
+        "avg_ms": 25.983,
+        "p95_ms": 53.2,
+        "max_ms": 253.0,
+        "mdev_ms": 53.916
+      },
+      "ext_ping": {
+        "host": "1.1.1.1",
+        "loss_pct": 0.0,
+        "min_ms": 8.44,
+        "avg_ms": 11.352,
+        "p95_ms": 16.1,
+        "max_ms": 18.3,
+        "mdev_ms": 2.593
+      },
+      "cf_download": {
+        "runs_mbps": [
+          14.454,
+          13.163,
+          13.094
+        ],
+        "avg_mbps": 13.57,
+        "max_mbps": 14.454,
+        "stdev_mbps": 0.766,
+        "tcp_retrans": 6,
+        "tcp_out_segs": 8472
+      },
+      "cf_upload": {
+        "upload_mbps": 14.317,
+        "duration_s": 7.031,
+        "tcp_info": {
+          "rtt_ms": 14.56,
+          "snd_cwnd": 65,
+          "total_retrans": 73,
+          "delivery_rate_mbps": 12.7,
+          "min_rtt_ms": 1.0,
+          "bytes_acked": 12491129
+        },
+        "loaded_ping_1111": {
+          "host": "1.1.1.1",
+          "loss_pct": 26.6667,
+          "min_ms": 8.6,
+          "avg_ms": 10.04,
+          "p95_ms": 13.5,
+          "max_ms": 15.4,
+          "mdev_ms": 1.835
+        }
+      },
+      "iperf3_tcp": {
+        "tcp_dl_1": {
+          "host": "iperf3.moji.fr:5208",
+          "sent_mbps": 14.208,
+          "recv_mbps": 11.534,
+          "retransmits": 211
+        },
+        "tcp_ul_1": {
+          "host": "lon.speedtest.clouvider.net:5207",
+          "sent_mbps": 8.039,
+          "recv_mbps": 7.781,
+          "retransmits": 137
+        }
+      }
+    },
+    {
+      "state": "S4_ps_off_cubic_perf_fqcodel",
+      "config": {
+        "power_save": "Power save: off",
+        "tcp_cc": "cubic",
+        "cpu_governor": "performance",
+        "qdisc": "qdisc fq_codel 8001: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+        "signal_dbm": -43,
+        "rx_mbps": 866.7,
+        "tx_mbps": 866.7,
+        "tx_retries_cum": 8
+      },
+      "tx_retries_delta": 2,
+      "gw_ping": {
+        "host": "10.0.0.1",
+        "loss_pct": 0.0,
+        "min_ms": 1.02,
+        "avg_ms": 1.731,
+        "p95_ms": 2.82,
+        "max_ms": 3.03,
+        "mdev_ms": 0.556
+      },
+      "ext_ping": {
+        "host": "1.1.1.1",
+        "loss_pct": 0.0,
+        "min_ms": 8.51,
+        "avg_ms": 11.109,
+        "p95_ms": 11.3,
+        "max_ms": 54.4,
+        "mdev_ms": 8.229
+      },
+      "cf_download": {
+        "runs_mbps": [
+          14.54,
+          12.909,
+          13.369
+        ],
+        "avg_mbps": 13.606,
+        "max_mbps": 14.54,
+        "stdev_mbps": 0.841,
+        "tcp_retrans": 6,
+        "tcp_out_segs": 8189
+      },
+      "cf_upload": {
+        "upload_mbps": 14.415,
+        "duration_s": 6.983,
+        "tcp_info": {
+          "rtt_ms": 7.59,
+          "snd_cwnd": 59,
+          "total_retrans": 83,
+          "delivery_rate_mbps": 72.67,
+          "min_rtt_ms": 1.21,
+          "bytes_acked": 12539841
+        },
+        "loaded_ping_1111": {
+          "host": "1.1.1.1",
+          "loss_pct": 26.6667,
+          "min_ms": 8.75,
+          "avg_ms": 23.745,
+          "p95_ms": 39.4,
+          "max_ms": 190.0,
+          "mdev_ms": 41.621
+        }
+      },
+      "iperf3_tcp": {
+        "tcp_dl_1": {
+          "host": "lon.speedtest.clouvider.net:5200",
+          "sent_mbps": 7.271,
+          "recv_mbps": 5.767,
+          "retransmits": 63
+        },
+        "tcp_ul_1": {
+          "host": "lon.speedtest.clouvider.net:5200",
+          "sent_mbps": 7.338,
+          "recv_mbps": 7.155,
+          "retransmits": 68
+        }
+      }
+    }
+  ],
+  "kept_cc": "bbr",
+  "final_state": {
+    "power_save": "Power save: off",
+    "tcp_cc": "bbr",
+    "cpu_governor": "powersave",
+    "qdisc": "qdisc noqueue 0: root refcnt 2",
+    "signal_dbm": -41,
+    "rx_mbps": 866.7,
+    "tx_mbps": 866.7,
+    "tx_retries_cum": 10
+  }
+}

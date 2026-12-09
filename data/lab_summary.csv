@@ -1,0 +1,17 @@
+experiment,expected_mbps,measured_mbps,rtt_avg_ms,loss_pct,identifiable_by_client
+1_unrestricted_wired_veth,uncapped_veth,86582.01,0.049,0.0,Uncapped wired reference
+2a_global_cap_20m_solo,20.0,18.87,0.059,0.0,Solo shows 20 Mbps ceiling; indistinguishable from per-device without 2nd client
+2b_global_cap_20m_concurrent_2cli,10.0,15.37,,0.0,"Requires 2nd client/router view: c1=15.37, c2=6.55, sum=21.92"
+3_per_device_cap_15m_vs_40m,15.0,14.33,,0.0,Requires 2nd device/router view: c1=14.33 vs c2=38.27
+4_qos_priority_high_vs_low,25.0,23.76,,0.0,Identifiable via multi-port/DSCP differential: prio1=23.76 vs prio3=10.22
+5a_wireless_hwsim_24ghz_ht20,70.0,66.74,1.639,0.0,2.4 GHz HT20 PHY ceiling observable via iw/PHY
+5b_wireless_hwsim_5ghz_vht80,450.0,429.84,1.178,0.0,5 GHz VHT80 PHY ceiling observable via iw/PHY
+5c_wireless_weak_signal_8m_jitter,8.0,7.34,11.216,0.0,Client sees low RSSI/MCS + retries + RTT jitter
+5d_wireless_congested_airtime,20.0,17.82,3.205,0.0,Observable via high BSS channel_util + RTT jitter
+6a_packet_loss_3pct_40ms_1stream,100.0,84.91,40.0,3.0,Client sees high TCP retransmissions & multi-stream scaling
+6b_packet_loss_3pct_40ms_4stream,100.0,88.75,40.0,3.0,"4 streams scale above 1 stream when loss, not shaper, limits TCP"
+10D_hardened_15m_vs_4stream_tcp,15.0,13.98,,0.0,Policy robust: 4 TCP streams remain clamped at 15 Mbps
+10D_hardened_15m_vs_35m_udp,15.0,14.58,0.144,31.84,Policy robust: UDP excess dropped cleanly to ~15 Mbps
+10D_weak_dscp_trust_normal,15.0,14.33,,0.0,Normal traffic hits 15m class
+10D_weak_dscp_trust_ef_marked,15.0,95.4,,0.0,Config weakness: trusting client DSCP 0xb8 lets flow enter 100m class
+10D_weak_single_ip_filter_alias,15.0,95.41,,0.0,Config weakness: shaping single /32 without L2/VLAN/default-drop leaks unmapped IPs to default 100m class
